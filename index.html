@@ -2,248 +2,511 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>STARXI Cricket Academy | Barhalganj, Chillupar, UP</title>
   <meta name="description" content="STARXI Cricket Academy in Barhalganj, Chillupar, UP. Premier turf wickets, expert coaching staff, video biomechanics analysis, top players showcase, and structured tournament pathways.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
   <style>
+    /* ============================================================
+       DESIGN SYSTEM
+    ============================================================ */
     :root {
       --bg-white: #FFFFFF;
-      --bg-ice: #EFF5FF;
-      --text-navy: #0B1F3A;
+      --bg-ice: #F2F7FF;
+      --bg-mist: #F8FBFF;
+      --text-navy: #0A1E3C;
+      --text-slate: #4A5D7A;
+      --text-muted: #7A8BA8;
       --primary-blue: #1769FF;
+      --primary-blue-dark: #0D4FCC;
+      --primary-blue-light: #4A90FF;
       --accent-gold: #FFB800;
-      --dark-overlay: rgba(11, 31, 58, 0.78);
-      --border-color: #D0E1FF;
-      --success-green: #28A745;
+      --accent-gold-light: #FFD45E;
       --error-red: #DC3545;
+      
+      --surface-glass: rgba(255, 255, 255, 0.85);
+      --border-color: #D8E6FF;
+      --border-light: #E8F0FE;
+      
+      --shadow-sm: 0 2px 12px rgba(10, 30, 60, 0.05);
+      --shadow-md: 0 8px 30px rgba(10, 30, 60, 0.07);
+      --shadow-lg: 0 16px 48px rgba(10, 30, 60, 0.10);
+      --shadow-glow-blue: 0 8px 32px rgba(23, 105, 255, 0.22);
+      --shadow-glow-gold: 0 8px 32px rgba(255, 184, 0, 0.30);
+      
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --radius-full: 999px;
+      
+      --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background-color: var(--bg-white); color: var(--text-navy); line-height: 1.6; }
-    a { text-decoration: none; color: inherit; }
+    /* Reset & Base */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background-color: var(--bg-white); color: var(--text-navy); line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; position: relative; }
+    a { text-decoration: none; color: inherit; transition: color 0.25s var(--ease-smooth); }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    ::selection { background: var(--primary-blue); color: #fff; }
 
-    /* Header Navigation */
-    header {
-      position: sticky; top: 0; background-color: var(--bg-white);
-      box-shadow: 0 2px 12px rgba(11, 31, 58, 0.08); z-index: 1000;
-      display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%;
+    /* ============================================================
+       ADVANCED GRAPHICS: CUSTOM CURSOR
+    ============================================================ */
+    @media (pointer: fine) {
+      body { cursor: none; }
+      a, button, input, select, textarea, .card, .player-card, .coach-card { cursor: none; }
+      
+      .cursor-dot {
+        position: fixed; top: 0; left: 0; width: 8px; height: 8px;
+        background: var(--primary-blue); border-radius: 50%;
+        pointer-events: none; z-index: 99999;
+        transform: translate(-50%, -50%);
+        transition: width 0.2s, height 0.2s, background 0.2s;
+      }
+      .cursor-ring {
+        position: fixed; top: 0; left: 0; width: 40px; height: 40px;
+        border: 1.5px solid rgba(23, 105, 255, 0.4); border-radius: 50%;
+        pointer-events: none; z-index: 99998;
+        transform: translate(-50%, -50%);
+        transition: width 0.3s var(--ease-out-expo), height 0.3s var(--ease-out-expo), border-color 0.3s;
+        transition-timing-function: ease-out;
+      }
+      .cursor-ring.hovering { width: 70px; height: 70px; border-color: var(--accent-gold); background: rgba(255, 184, 0, 0.05); }
+      .cursor-dot.hovering { background: var(--accent-gold); }
     }
-    .logo-container { display: flex; align-items: center; gap: 12px; }
-    .logo-badge {
-      width: 44px; height: 44px; background: var(--primary-blue); color: #fff;
-      font-weight: 800; border-radius: 8px; display: flex; align-items: center;
-      justify-content: center; font-size: 1.25rem; letter-spacing: 1px;
-    }
-    .logo-text { font-size: 1.25rem; font-weight: 800; color: var(--text-navy); }
-    .logo-subtext { font-size: 0.75rem; color: #666; font-weight: 500; }
-    nav ul { display: flex; list-style: none; gap: 1.8rem; }
-    nav a { font-weight: 600; color: var(--text-navy); transition: color 0.2s; }
-    nav a:hover { color: var(--primary-blue); }
 
-    /* Hero Section with Animated Background Image Slider */
-    .hero {
-      position: relative;
-      color: #fff; text-align: center; padding: 130px 20px;
-      overflow: hidden; min-height: 520px;
-      display: flex; align-items: center; justify-content: center;
+    /* Scrollbar & Background */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-ice); }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--primary-blue), var(--primary-blue-dark)); border-radius: var(--radius-full); }
+    
+    #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.6; }
+    .scroll-progress { position: fixed; top: 0; left: 0; width: 0%; height: 3px; background: linear-gradient(90deg, var(--primary-blue), var(--accent-gold)); z-index: 10000; transition: width 0.1s linear; box-shadow: 0 0 10px rgba(23, 105, 255, 0.5); }
+
+    /* ============================================================
+       HEADER — Advanced Navigation Animations
+    ============================================================ */
+    header { 
+      position: sticky; top: 0; 
+      background: var(--surface-glass); 
+      backdrop-filter: blur(24px) saturate(180%); 
+      -webkit-backdrop-filter: blur(24px) saturate(180%); 
+      box-shadow: 0 1px 0 rgba(216, 230, 255, 0.6), 0 4px 24px rgba(10, 30, 60, 0.04); 
+      z-index: 1000; display: flex; justify-content: space-between; align-items: center; 
+      padding: 0.85rem 6%; transition: all 0.4s var(--ease-smooth); 
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5); 
     }
     
-    .hero-slides {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      z-index: 1;
+    /* Animated Scanner Line */
+    header::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary-blue), var(--accent-gold), transparent);
+      background-size: 200% 100%;
+      animation: scannerLine 4s linear infinite;
     }
+    @keyframes scannerLine { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-    .slide {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      background-size: cover; background-position: center;
-      opacity: 0; transition: opacity 1.2s ease-in-out;
-    }
-
-    .slide.active { opacity: 1; }
-
-    /* Overlay on top of background slides */
-    .hero-overlay {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      background: linear-gradient(var(--dark-overlay), var(--dark-overlay));
-      z-index: 2;
-    }
-
-    .hero-content {
-      position: relative; z-index: 3; max-width: 800px;
-      animation: fadeIn 1s ease-out;
-    }
-
-    .hero h1 { font-size: 2.8rem; margin-bottom: 15px; color: #fff; line-height: 1.2; }
-    .hero p { font-size: 1.25rem; margin-bottom: 30px; color: var(--bg-ice); margin-left: auto; margin-right: auto; }
+    header.scrolled { padding: 0.6rem 6%; box-shadow: 0 1px 0 rgba(216, 230, 255, 0.8), 0 8px 32px rgba(10, 30, 60, 0.08); }
     
-    .btn-gold {
-      background: var(--accent-gold); color: var(--text-navy); padding: 14px 32px;
-      font-weight: 700; border-radius: 6px; display: inline-block; transition: all 0.2s;
-      border: none; cursor: pointer; font-size: 1rem;
-    }
-    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(255, 184, 0, 0.4); }
+    /* Logo (Stable) */
+    .logo-container { display: flex; align-items: center; gap: 14px; }
+    .logo-container img { height: 48px; width: auto; object-fit: contain; }
+    .logo-badge { width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light)); color: #fff; font-weight: 800; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: var(--shadow-glow-blue); }
+    .logo-text { font-family: 'Space Grotesk', sans-serif; font-size: 1.18rem; font-weight: 700; color: var(--text-navy); letter-spacing: -0.4px; line-height: 1.2; }
+    .logo-subtext { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; }
 
-    /* Slider Dots */
-    .slider-dots {
-      position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-      display: flex; gap: 10px; z-index: 3;
+    /* Magnetic Nav Pill */
+    nav { position: relative; }
+    nav ul { display: flex; list-style: none; gap: 0.5rem; position: relative; }
+    
+    .nav-pill {
+      position: absolute; top: 50%; left: 0; transform: translateY(-50%);
+      height: 38px; width: 0; 
+      background: linear-gradient(135deg, rgba(23, 105, 255, 0.1), rgba(23, 105, 255, 0.05));
+      border-radius: var(--radius-full); 
+      border: 1px solid rgba(23, 105, 255, 0.15);
+      box-shadow: 0 4px 12px rgba(23, 105, 255, 0.08);
+      z-index: 0; pointer-events: none;
+      transition: all 0.3s var(--ease-spring);
+      opacity: 0;
     }
-    .dot {
-      width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.4);
-      cursor: pointer; transition: background 0.3s;
-    }
-    .dot.active { background: var(--accent-gold); width: 28px; border-radius: 10px; }
+    nav ul:hover .nav-pill { opacity: 1; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+    nav a { 
+      position: relative; z-index: 1;
+      font-weight: 600; color: var(--text-slate); font-size: 0.9rem; 
+      padding: 0.55rem 1.2rem; border-radius: var(--radius-full); 
+      transition: all 0.3s var(--ease-out-expo); display: inline-block; 
+    }
+    
+    nav a:hover { 
+      color: var(--primary-blue); 
+      transform: translateY(-2px); 
+      text-shadow: 0 2px 10px rgba(23, 105, 255, 0.2);
     }
 
-    /* Sections */
-    section { padding: 70px 5%; max-width: 1200px; margin: 0 auto; }
-    .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 12px; color: var(--text-navy); }
-    .section-subtitle { text-align: center; font-size: 1rem; color: #555; margin-bottom: 45px; }
+    .menu-toggle { display: none; width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--bg-ice); align-items: center; justify-content: center; flex-direction: column; gap: 5px; transition: all 0.3s var(--ease-smooth); }
+    .menu-toggle span { display: block; width: 20px; height: 2px; background: var(--text-navy); border-radius: 2px; transition: all 0.3s var(--ease-smooth); }
+    .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
 
-    /* Grid Layouts */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+    /* ============================================================
+       MARQUEE TICKER
+    ============================================================ */
+    .ticker-wrap {
+      width: 100%; overflow: hidden; background: var(--text-navy);
+      border-bottom: 1px solid rgba(255,255,255,0.1); position: relative; z-index: 999;
+    }
+    .ticker {
+      display: flex; white-space: nowrap; padding: 10px 0;
+      animation: ticker 30s linear infinite;
+    }
+    .ticker:hover { animation-play-state: paused; }
+    .ticker-item {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: #fff; font-size: 0.85rem; font-weight: 500; padding: 0 2rem;
+    }
+    .ticker-item i { color: var(--accent-gold); }
+    .ticker-item span { color: var(--accent-gold-light); font-weight: 700; margin-right: 5px; }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-    /* About & General Cards */
-    .card {
-      background: var(--bg-ice); padding: 32px; border-radius: 12px;
-      border-top: 4px solid var(--primary-blue); box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-      transition: transform 0.2s;
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    .hero { position: relative; color: #fff; text-align: center; padding: 140px 20px 160px; overflow: hidden; min-height: 640px; display: flex; align-items: center; justify-content: center; z-index: 1; }
+    .hero-slides { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+    .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.6s var(--ease-smooth); transform: scale(1); }
+    .slide.active { opacity: 1; animation: kenBurns 12s linear infinite alternate; }
+    @keyframes kenBurns { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.08) translate(-1%, -1%); } }
+    
+    .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 30% 50%, rgba(23, 105, 255, 0.15) 0%, transparent 60%), linear-gradient(160deg, rgba(8, 24, 48, 0.85) 0%, rgba(8, 24, 48, 0.70) 100%); z-index: 2; }
+    
+    .hero-content { position: relative; z-index: 3; max-width: 860px; will-change: transform, opacity; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; background: rgba(255, 255, 255, 0.10); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.20); border-radius: var(--radius-full); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 24px; animation: heroFadeUp 1.2s var(--ease-out-expo) 0.15s both; }
+    .hero-badge i { color: var(--accent-gold); }
+    .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.5rem, 5.5vw, 4rem); margin-bottom: 22px; color: #fff; line-height: 1.1; font-weight: 700; letter-spacing: -2px; text-shadow: 0 4px 40px rgba(0,0,0,0.4); animation: heroFadeUp 1.2s var(--ease-out-expo) 0.3s both; }
+    
+    /* Animated Gold Text */
+    .hero h1 .highlight { 
+      background: linear-gradient(90deg, var(--accent-gold), #fff, var(--accent-gold-light), var(--accent-gold)); 
+      background-size: 200% auto;
+      -webkit-background-clip: text; 
+      -webkit-text-fill-color: transparent; 
+      background-clip: text;
+      animation: goldShine 4s linear infinite;
     }
-    .card:hover { transform: translateY(-4px); }
-    .card h3 { margin-bottom: 12px; color: var(--primary-blue); font-size: 1.3rem; }
-    .card p { color: #333; font-size: 0.98rem; }
+    @keyframes goldShine { to { background-position: 200% center; } }
 
-    /* Coaches Cards */
-    .coach-card {
-      background: var(--bg-ice); border-radius: 12px; overflow: hidden;
-      border: 1px solid var(--border-color); text-align: center; transition: transform 0.2s;
-    }
-    .coach-card:hover { transform: translateY(-4px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
-    .coach-img { width: 100%; height: 260px; object-fit: cover; }
-    .coach-info { padding: 22px; }
-    .coach-role { color: var(--primary-blue); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-    .coach-name { font-size: 1.3rem; color: var(--text-navy); font-weight: 800; margin-bottom: 8px; }
-    .coach-desc { font-size: 0.92rem; color: #555; }
+    .hero p { font-size: clamp(1rem, 1.7vw, 1.18rem); margin-bottom: 40px; color: rgba(255,255,255,0.82); max-width: 680px; margin-left: auto; margin-right: auto; font-weight: 400; line-height: 1.8; animation: heroFadeUp 1.2s var(--ease-out-expo) 0.45s both; }
+    
+    @keyframes heroFadeUp { 0% { opacity: 0; transform: translateY(50px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
 
-    /* Top Players Showcase Cards */
-    .player-card {
-      background: #fff; border-radius: 12px; overflow: hidden;
-      border: 2px solid var(--border-color); position: relative; transition: transform 0.2s;
-    }
-    .player-card:hover { transform: translateY(-4px); border-color: var(--primary-blue); box-shadow: 0 6px 20px rgba(23, 105, 255, 0.12); }
-    .player-badge {
-      position: absolute; top: 12px; right: 12px; background: var(--accent-gold);
-      color: var(--text-navy); font-weight: 800; font-size: 0.75rem; padding: 4px 10px;
-      border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px;
-    }
-    .player-img { width: 100%; height: 250px; object-fit: cover; }
-    .player-info { padding: 22px; background: var(--bg-ice); }
-    .player-name { font-size: 1.25rem; font-weight: 800; color: var(--text-navy); margin-bottom: 4px; }
-    .player-category { font-size: 0.85rem; color: var(--primary-blue); font-weight: 700; margin-bottom: 12px; }
-    .player-stats { display: flex; justify-content: space-between; background: #fff; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); }
-    .stat-box { text-align: center; }
-    .stat-val { font-size: 1.1rem; font-weight: 800; color: var(--text-navy); }
-    .stat-lbl { font-size: 0.72rem; color: #666; font-weight: 600; text-transform: uppercase; }
+    /* MAGNETIC BUTTONS */
+    .hero-cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: heroFadeUp 1.2s var(--ease-out-expo) 0.6s both; }
+    .btn-gold, .btn-outline-light { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 17px 40px; font-weight: 700; border-radius: var(--radius-full); font-size: 0.98rem; transition: transform 0.2s var(--ease-out-expo), box-shadow 0.3s; will-change: transform; position: relative; overflow: hidden; }
+    .btn-gold { background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light)); color: var(--text-navy); box-shadow: var(--shadow-glow-gold); }
+    .btn-gold:hover { box-shadow: 0 14px 40px rgba(255, 184, 0, 0.5); }
+    .btn-outline-light { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); border: 1.5px solid rgba(255, 255, 255, 0.30); color: #fff; }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.5); }
+    
+    .btn-gold span, .btn-outline-light span { position: relative; z-index: 2; }
+    .btn-gold i, .btn-outline-light i { position: relative; z-index: 2; transition: transform 0.3s; }
+    .btn-gold:hover i { transform: translateX(4px); }
 
-    /* Media Gallery */
-    .gallery-tabs { display: flex; justify-content: center; gap: 15px; margin-bottom: 35px; flex-wrap: wrap; }
-    .tab-btn {
-      padding: 10px 24px; border: 2px solid var(--primary-blue); background: none;
-      color: var(--primary-blue); font-weight: 700; border-radius: 25px; cursor: pointer;
-      transition: all 0.2s;
+    /* Hero Stats */
+    .hero-stats { position: absolute; bottom: 0; left: 0; right: 0; z-index: 4; display: flex; justify-content: center; gap: 0; background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(20px); border-top: 1px solid rgba(255, 255, 255, 0.12); padding: 22px 20px; animation: heroFadeUp 1.4s var(--ease-out-expo) 0.8s both; flex-wrap: wrap; }
+    .hero-stat { padding: 0 32px; text-align: center; border-right: 1px solid rgba(255, 255, 255, 0.12); }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--accent-gold); }
+    .hero-stat-lbl { font-size: 0.7rem; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+    
+    .slider-dots { position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 5; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; transition: all 0.4s var(--ease-smooth); border: 1.5px solid rgba(255,255,255,0.15); }
+    .dot.active { background: var(--accent-gold); width: 32px; border-radius: 10px; border-color: var(--accent-gold); box-shadow: 0 0 12px rgba(255, 184, 0, 0.5); }
+
+    /* ============================================================
+       SECTION COMMON & 3D CARDS
+    ============================================================ */
+    section { padding: 90px 6%; max-width: 1280px; margin: 0 auto; position: relative; z-index: 1; }
+    .section-label { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: linear-gradient(135deg, rgba(23, 105, 255, 0.08), rgba(23, 105, 255, 0.03)); border: 1px solid var(--border-color); border-radius: var(--radius-full); font-size: 0.72rem; font-weight: 700; color: var(--primary-blue); text-transform: uppercase; letter-spacing: 1.2px; margin: 0 auto 18px; }
+    .section-title { text-align: center; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin-bottom: 12px; color: var(--text-navy); font-weight: 700; letter-spacing: -1px; line-height: 1.2; }
+    .section-subtitle { text-align: center; font-size: 1rem; color: var(--text-muted); margin-bottom: 56px; max-width: 620px; margin-left: auto; margin-right: auto; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; perspective: 1000px; }
+
+    /* BASE CARD STYLES */
+    .card, .coach-card, .player-card { background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); position: relative; transform-style: preserve-3d; will-change: transform; transition: transform 0.1s ease-out, box-shadow 0.3s ease; overflow: hidden; }
+    
+    /* GLARE EFFECT FOR 3D CARDS */
+    .card::after, .coach-card::after, .player-card::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 60%);
+      opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 10;
+      mix-blend-mode: overlay;
     }
-    .tab-btn.active, .tab-btn:hover { background: var(--primary-blue); color: #fff; }
+    .card:hover::after, .coach-card:hover::after, .player-card:hover::after { opacity: 1; }
+
+    /* SWEEPING LIGHT EFFECT ON HOVER */
+    .card::before, .coach-card::before, .player-card::before {
+      content: ''; position: absolute; top: 0; left: -150%; width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transform: skewX(-20deg); transition: left 0.7s; z-index: 5; pointer-events: none;
+    }
+    .card:hover::before, .coach-card:hover::before, .player-card:hover::before { left: 150%; }
+
+    .card { padding: 36px 32px; }
+    .card h3 { margin-bottom: 10px; color: var(--text-navy); font-size: 1.18rem; font-weight: 700; transform: translateZ(20px); position: relative; z-index: 6; }
+    .card p { color: var(--text-slate); font-size: 0.93rem; line-height: 1.75; transform: translateZ(10px); position: relative; z-index: 6; }
+    
+    /* ANIMATED SVG ICONS */
+    .card-icon { width: 52px; height: 52px; border-radius: var(--radius-md); background: linear-gradient(135deg, rgba(23, 105, 255, 0.10), rgba(23, 105, 255, 0.04)); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--primary-blue); margin-bottom: 20px; transform: translateZ(30px); transition: background 0.3s; position: relative; z-index: 6; }
+    .card:hover .card-icon { background: linear-gradient(135deg, rgba(23, 105, 255, 0.18), rgba(23, 105, 255, 0.08)); }
+    .card-icon svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .card-icon svg path, .card-icon svg circle, .card-icon svg rect { stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.5s var(--ease-out-expo); }
+    .visible .card-icon svg path, .visible .card-icon svg circle, .visible .card-icon svg rect { stroke-dashoffset: 0; }
+
+    /* COACH & PLAYER CARDS */
+    .coach-card { text-align: center; }
+    .coach-img-wrap { position: relative; overflow: hidden; transform: translateZ(10px); }
+    .coach-img { width: 100%; height: 280px; object-fit: cover; transition: transform 0.6s var(--ease-smooth); }
+    .coach-card:hover .coach-img { transform: scale(1.06); }
+    .coach-info { padding: 28px 24px; transform: translateZ(20px); position: relative; z-index: 6; }
+    .coach-role { color: var(--primary-blue); font-weight: 700; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+    .coach-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.22rem; color: var(--text-navy); font-weight: 700; margin-bottom: 10px; }
+    .coach-desc { font-size: 0.9rem; color: var(--text-muted); }
+
+    .player-card { overflow: hidden; }
+    .player-badge { position: absolute; top: 14px; right: 14px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light)); color: var(--text-navy); font-weight: 800; font-size: 0.68rem; padding: 5px 12px; border-radius: var(--radius-full); text-transform: uppercase; z-index: 20; transform: translateZ(30px); box-shadow: 0 4px 12px rgba(255,184,0,0.3); transition: transform 0.3s; }
+    .player-card:hover .player-badge { transform: translateZ(30px) scale(1.05); }
+    .player-img { width: 100%; height: 270px; object-fit: cover; transition: transform 0.6s; transform: translateZ(5px); }
+    .player-card:hover .player-img { transform: scale(1.06) translateZ(5px); }
+    .player-info { padding: 24px 22px; background: var(--bg-ice); transform: translateZ(20px); transition: transform 0.3s; position: relative; z-index: 6; }
+    .player-card:hover .player-info { transform: translateZ(25px); }
+    .player-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.12rem; font-weight: 700; color: var(--text-navy); }
+    .player-category { font-size: 0.8rem; color: var(--primary-blue); font-weight: 700; margin-bottom: 16px; }
+    
+    /* GLASSMORPHISM STATS */
+    .player-stats { 
+      display: flex; justify-content: space-between; 
+      background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px);
+      padding: 12px 10px; border-radius: var(--radius-sm); 
+      border: 1px solid rgba(216, 230, 255, 0.8); gap: 4px; 
+      transform: translateZ(25px); box-shadow: 0 4px 15px rgba(0,0,0,0.03); 
+    }
+    .stat-box { text-align: center; flex: 1; }
+    .stat-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.08rem; font-weight: 700; color: var(--text-navy); }
+    .stat-lbl { font-size: 0.65rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+
+    /* ============================================================
+       GALLERY & LIVE
+    ============================================================ */
+    .gallery-tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 48px; flex-wrap: wrap; padding: 6px; background: var(--bg-ice); border-radius: var(--radius-full); max-width: fit-content; margin-left: auto; margin-right: auto; border: 1px solid var(--border-light); }
+    .tab-btn { padding: 11px 26px; background: transparent; color: var(--text-muted); font-weight: 600; border-radius: var(--radius-full); cursor: pointer; transition: all 0.35s var(--ease-smooth); font-size: 0.88rem; position: relative; z-index: 1; }
+    .tab-btn.active { background: #fff; color: var(--primary-blue); box-shadow: var(--shadow-sm); }
+    .tab-btn:hover:not(.active) { color: var(--primary-blue); }
+    
     .tab-content { display: none; }
-    .tab-content.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+    .tab-content.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 28px; animation: fadeInUp 0.5s var(--ease-out-expo); }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Media Items */
-    .media-card { background: var(--bg-ice); border-radius: 10px; overflow: hidden; border: 1px solid var(--border-color); }
-    .media-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
-    .media-card-body { padding: 20px; }
-    .media-card-body h4 { font-size: 1.1rem; margin-bottom: 8px; color: var(--text-navy); }
+    .media-card { background: #fff; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); transition: all 0.35s var(--ease-smooth); }
+    .media-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--border-color); }
+    .media-card img { width: 100%; height: 230px; object-fit: cover; display: block; transition: transform 0.6s var(--ease-smooth); }
+    .media-card:hover img { transform: scale(1.06); }
+    .media-card-body { padding: 22px 20px; }
+    .media-card-body h4 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text-navy); font-weight: 700; }
+    .media-card-body p { font-size: 0.87rem; color: var(--text-muted); }
+    
+    .live-badge { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--error-red), #FF5A6E); color: #fff; padding: 5px 14px; border-radius: var(--radius-full); font-size: 0.72rem; font-weight: 700; margin-bottom: 16px; text-transform: uppercase; box-shadow: 0 4px 16px rgba(220, 53, 69, 0.3); }
+    .pulse { width: 7px; height: 7px; background: #fff; border-radius: 50%; animation: pulse 1.2s ease-in-out infinite; }
+    @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.4); } 100% { opacity: 1; transform: scale(1); } }
 
-    /* Live Stream Card */
-    .live-badge {
-      display: inline-flex; align-items: center; gap: 8px; background: var(--error-red); color: #fff;
-      padding: 5px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; margin-bottom: 12px;
+    /* ============================================================
+       FORM
+    ============================================================ */
+    .form-container { max-width: 700px; margin: 0 auto; background: #fff; padding: 52px 48px; border-radius: var(--radius-xl); border: 1px solid var(--border-light); box-shadow: var(--shadow-md); position: relative; overflow: hidden; }
+    .form-container::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--primary-blue), var(--accent-gold), var(--primary-blue)); background-size: 200% 100%; animation: gradientShift 4s linear infinite; }
+    @keyframes gradientShift { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    
+    .form-group { margin-bottom: 24px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.88rem; color: var(--text-navy); }
+    .form-group label .required { color: var(--error-red); }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 15px 18px; border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.96rem; background: var(--bg-mist); color: var(--text-navy); outline: none; transition: all 0.3s var(--ease-smooth); font-family: inherit; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary-blue); background: #fff; box-shadow: 0 0 0 4px rgba(23, 105, 255, 0.10); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    
+    .btn-submit { width: 100%; padding: 17px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light)); color: #fff; font-weight: 700; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.98rem; transition: all 0.35s var(--ease-smooth); box-shadow: 0 6px 24px rgba(23, 105, 255, 0.30); display: flex; align-items: center; justify-content: center; gap: 10px; position: relative; overflow: hidden; }
+    .btn-submit:hover { background: linear-gradient(135deg, var(--primary-blue-dark), var(--primary-blue)); transform: translateY(-2px); box-shadow: 0 12px 36px rgba(23, 105, 255, 0.40); }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+    
+    .form-status { margin-top: 20px; text-align: center; font-weight: 600; padding: 16px; border-radius: var(--radius-sm); display: none; font-size: 0.92rem; animation: fadeInUp 0.4s var(--ease-out-expo); }
+    .form-status.success { background: linear-gradient(135deg, #E6F9EE, #D4EDDA); color: #0F6B3A; display: block; border: 1px solid #B7E4CC; }
+    .form-status.error { background: linear-gradient(135deg, #FEF0F1, #F8D7DA); color: #B02A37; display: block; border: 1px solid #F5C2C7; }
+
+    /* ============================================================
+       FOOTER & MISC
+    ============================================================ */
+    footer { background: linear-gradient(180deg, var(--text-navy) 0%, #061326 100%); color: #fff; padding: 70px 6% 28px; margin-top: 90px; position: relative; z-index: 1; overflow: hidden; }
+    footer::before { content: ''; position: absolute; top: -50%; left: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(23, 105, 255, 0.15) 0%, transparent 70%); pointer-events: none; }
+    .footer-wrapper { max-width: 1280px; margin: 0 auto; position: relative; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 44px; margin-bottom: 48px; }
+    .footer-grid h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; margin-bottom: 18px; color: var(--accent-gold); font-weight: 700; }
+    .footer-grid p, .footer-grid a { color: #A0B8E0; font-size: 0.9rem; line-height: 1.9; }
+    .footer-grid a:hover { color: #fff; }
+    
+    .footer-socials { display: flex; gap: 12px; margin-top: 14px; }
+    .footer-social-btn { width: 40px; height: 40px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.10); display: flex; align-items: center; justify-content: center; color: #A0B8E0; font-size: 1rem; transition: all 0.3s var(--ease-smooth); }
+    .footer-social-btn:hover { background: var(--primary-blue); border-color: var(--primary-blue); color: #fff; transform: translateY(-3px); box-shadow: 0 6px 20px rgba(23, 105, 255, 0.4); }
+    
+    .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 28px; font-size: 0.83rem; color: #6A7C9A; }
+
+    .back-to-top { position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light)); color: #fff; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: var(--shadow-glow-blue); z-index: 999; opacity: 0; visibility: hidden; transform: translateY(20px) scale(0.8); transition: all 0.4s var(--ease-spring); }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity: 0; transform: translateY(40px) scale(0.95); filter: blur(4px); transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo), filter 0.8s var(--ease-out-expo); }
+    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+
+    /* ============================================================
+       RESPONSIVE & TOUCH ANIMATIONS (MOBILE)
+    ============================================================ */
+    @media (pointer: coarse) {
+      .ripple {
+        position: absolute; border-radius: 50%; transform: scale(0);
+        animation: rippleEffect 0.6s linear; background: rgba(255,255,255,0.4);
+        pointer-events: none;
+      }
+      @keyframes rippleEffect { to { transform: scale(4); opacity: 0; } }
     }
-    .pulse { width: 8px; height: 8px; background: #fff; border-radius: 50%; animation: pulse 1s infinite; }
-    @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.2); } 100% { opacity: 1; transform: scale(1); } }
 
-    /* Admission Form */
-    .form-container { max-width: 650px; margin: 0 auto; background: var(--bg-ice); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
-    .form-group { margin-bottom: 20px; }
-    .form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.95rem; }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 12px 14px; border: 1px solid #C0D4F5; border-radius: 6px; font-size: 1rem;
-      background: #fff; color: var(--text-navy); outline: none; transition: border-color 0.2s;
+    @media (max-width: 960px) {
+      nav ul { gap: 0; } nav a { padding: 0.5rem 0.75rem; font-size: 0.85rem; } .hero { padding: 140px 20px 200px; }
     }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(23, 105, 255, 0.15); }
-    .btn-submit {
-      width: 100%; padding: 14px; background: var(--primary-blue); color: #fff;
-      border: none; font-weight: 700; border-radius: 6px; cursor: pointer; font-size: 1rem;
-      transition: background 0.2s;
-    }
-    .btn-submit:hover { background: #0052E0; }
-    .form-status { margin-top: 15px; text-align: center; font-weight: 600; padding: 10px; border-radius: 6px; display: none; }
-    .form-status.success { background: #D4EDDA; color: #155724; display: block; }
-    .form-status.error { background: #F8D7DA; color: #721C24; display: block; }
-
-    /* Footer */
-    footer { background: var(--text-navy); color: #fff; padding: 50px 5% 20px; margin-top: 60px; }
-    .footer-wrapper { max-width: 1200px; margin: 0 auto; }
-    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-bottom: 30px; }
-    .footer-grid h4 { font-size: 1.1rem; margin-bottom: 15px; color: var(--accent-gold); }
-    .footer-grid p, .footer-grid a { color: #D0E1FF; font-size: 0.95rem; line-height: 1.8; }
-    .footer-grid a:hover { color: #fff; text-decoration: underline; }
-    .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 20px; font-size: 0.88rem; color: #A0B8E0; }
-
-    @media (max-width: 768px) {
-      header { flex-direction: column; gap: 12px; padding: 1rem; }
-      nav ul { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    @media (max-width: 820px) {
+      header { padding: 0.8rem 4%; flex-wrap: wrap; }
+      .menu-toggle { display: flex; }
+      nav { width: 100%; max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease-smooth); }
+      nav.open { max-height: 400px; }
+      nav ul { flex-direction: column; gap: 4px; padding: 16px 0 8px; width: 100%; }
+      nav a { display: block; padding: 12px 16px; font-size: 0.92rem; border-radius: var(--radius-sm); }
+      nav a:hover { background: var(--bg-ice); transform: none; text-shadow: none; }
+      .nav-pill { display: none !important; }
+      
+      .hero { padding: 120px 20px 220px; min-height: 560px; }
       .hero h1 { font-size: 2.1rem; }
-      .hero p { font-size: 1.05rem; }
-      .form-container { padding: 25px 20px; }
+      .hero p { font-size: 0.96rem; }
+      .hero-cta-group { gap: 12px; }
+      .btn-gold, .btn-outline-light { padding: 14px 28px; font-size: 0.9rem; }
+      
+      .hero-stats { padding: 16px 10px; }
+      .hero-stat { padding: 0 16px; }
+      .hero-stat-val { font-size: 1.2rem; }
+      .slider-dots { bottom: 150px; }
+      
+      .form-container { padding: 36px 24px; }
+      section { padding: 64px 5%; }
+      .coach-img { height: 240px; }
+      .section-subtitle { margin-bottom: 40px; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 100px 16px 240px; }
+      .hero h1 { font-size: 1.7rem; }
+      .hero-badge { font-size: 0.68rem; padding: 6px 14px; }
+      .hero-stats { flex-direction: column; gap: 0; padding: 0; }
+      .hero-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 12px 16px; width: 100%; }
+      .hero-stat:last-child { border-bottom: none; }
+      .hero-stat-val { font-size: 1.1rem; }
+      .slider-dots { bottom: 270px; }
+      
+      .grid-3 { grid-template-columns: 1fr; }
+      .tab-content.active { grid-template-columns: 1fr; }
+      .player-stats { flex-direction: column; gap: 10px; }
+      .stat-box { display: flex; justify-content: space-between; align-items: center; padding: 0 8px; }
+      .stat-lbl { margin-left: 8px; }
+      
+      .back-to-top { bottom: 20px; right: 20px; width: 42px; height: 42px; }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; } .slide.active { animation: none; }
+      .cursor-dot, .cursor-ring { display: none; }
     }
   </style>
   
- 
-<meta name="google-adsense-account" content="ca-pub-8935031969968317">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8935031969968317"
-     crossorigin="anonymous"></script>
-<link rel="icon" type="image/jpeg" href="assets/favicon.png">
+  <meta name="google-adsense-account" content="ca-pub-8935031969968317">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8935031969968317" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/jpeg" href="assets/favicon.png">
 </head>
 <body>
 
-  <header>
+  <!-- Custom Cursor Elements (Hidden on Mobile) -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Animated Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- HEADER -->
+  <header id="mainHeader">
     <div class="logo-container">
-  <!-- Image Logo with Badge Fallback -->
-  <img src="assets/logo.png" alt="STARXI Cricket Academy Logo" style="height: 48px; width: auto; object-fit: contain;" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
-  
-  <div id="logoFallback" class="logo-badge" style="display: none;">SX</div>
-  
-  <div>
-    <div class="logo-text">STARXI CRICKET ACADEMY</div>
-    <div class="logo-subtext">Barhalganj, Chillupar, UP</div>
-  </div>
-</div>
-    <nav>
+      <img src="assets/logo.png" alt="STARXI Cricket Academy Logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+      <div id="logoFallback" class="logo-badge" style="display: none;">SX</div>
+      <div>
+        <div class="logo-text">STARXI CRICKET ACADEMY</div>
+        <div class="logo-subtext">Barhalganj, Chillupar, UP</div>
+      </div>
+    </div>
+    
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <nav id="mainNav">
       <ul>
+        <span class="nav-pill"></span>
         <li><a href="#about">About</a></li>
         <li><a href="#coaches">Coaches</a></li>
         <li><a href="#top-players">Top Players</a></li>
-        <li><a href="#gallery">Gallery & Live</a></li>
+        <li><a href="#gallery">Gallery &amp; Live</a></li>
         <li><a href="#admission">Admission</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- Hero Section with Background Slider -->
+  <!-- MARQUEE TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <div class="ticker-item"><i class="fas fa-trophy"></i> <span>U-14 WINNER TROPHY 2026</span> — Congratulations to our young champions!</div>
+      <div class="ticker-item"><i class="fas fa-calendar-alt"></i> <span>UPCOMING MATCH:</span> STARXI vs Ghoshi XI — This Sunday at 9:00 AM</div>
+      <div class="ticker-item"><i class="fas fa-star"></i> <span>NEW BATCH STARTING:</span> Summer Camp Admissions Open — Limited Seats!</div>
+      <div class="ticker-item"><i class="fas fa-trophy"></i> <span>U-14 WINNER TROPHY 2026</span> — Congratulations to our young champions!</div>
+      <div class="ticker-item"><i class="fas fa-calendar-alt"></i> <span>UPCOMING MATCH:</span> STARXI vs Ghoshi XI — This Sunday at 9:00 AM</div>
+      <div class="ticker-item"><i class="fas fa-star"></i> <span>NEW BATCH STARTING:</span> Summer Camp Admissions Open — Limited Seats!</div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
   <section class="hero">
     <div class="hero-slides">
       <div class="slide active" style="background-image: url('assets/hero-slide1.jpg'), url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1600&q=80');"></div>
@@ -253,9 +516,29 @@
     <div class="hero-overlay"></div>
 
     <div class="hero-content">
-      <h1>Train Like a Pro.<br>Play Like a Champion.</h1>
+      <div class="hero-badge">
+        <i class="fas fa-trophy"></i>
+        Premier Cricket Academy in Uttar Pradesh
+      </div>
+      <h1>Train Like a Pro.<br>Play Like a <span class="highlight">Champion.</span></h1>
       <p>Barhalganj's premier cricket training institute featuring professional turf wickets, video biomechanics, expert bowling/batting/fitness coaching, and competitive tournament pathways.</p>
-      <a href="#admission" class="btn-gold">Apply For Admission</a>
+      <div class="hero-cta-group">
+        <a href="#admission" class="btn-gold magnetic">
+          <span>Apply For Admission</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="#about" class="btn-outline-light magnetic">
+          <i class="fas fa-play"></i>
+          <span>Explore Academy</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-val" data-count="500">0</div><div class="hero-stat-lbl">Players Trained</div></div>
+      <div class="hero-stat"><div class="hero-stat-val" data-count="15">0</div><div class="hero-stat-lbl">Tournament Wins</div></div>
+      <div class="hero-stat"><div class="hero-stat-val" data-count="8">0</div><div class="hero-stat-lbl">Expert Coaches</div></div>
+      <div class="hero-stat"><div class="hero-stat-val" data-count="12">0</div><div class="hero-stat-lbl">Years Experience</div></div>
     </div>
 
     <div class="slider-dots">
@@ -265,254 +548,277 @@
     </div>
   </section>
 
-  <!-- About Section -->
+  <!-- ABOUT SECTION -->
   <section id="about">
-    <h2 class="section-title">Why Choose STARXI Academy?</h2>
-    <p class="section-subtitle">Comprehensive cricket ecosystem designed for talent acceleration.</p>
+    <div class="section-label reveal"><i class="fas fa-star"></i> Why Choose Us</div>
+    <h2 class="section-title reveal">Why Choose STARXI Academy?</h2>
+    <p class="section-subtitle reveal">Comprehensive cricket ecosystem designed for talent acceleration.</p>
     <div class="grid-3">
-      <div class="card">
+      <div class="card reveal tilt">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
         <h3>Elite Turf Wickets</h3>
         <p>Train on professionally maintained turf wickets crafted to replicate competitive match conditions and true bounce.</p>
       </div>
-      <div class="card">
+      <div class="card reveal reveal-delay-1 tilt">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7zM14 5H3c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2z"/></svg>
+        </div>
         <h3>Video Biomechanics Analysis</h3>
         <p>State-of-the-art camera setups for frame-by-frame analysis of bowling actions, batting posture, and biomechanics.</p>
       </div>
-      <div class="card">
+      <div class="card reveal reveal-delay-2 tilt">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/></svg>
+        </div>
         <h3>Tournament Pathways</h3>
         <p>Direct exposure to regional, district, and state-level cricket tournaments with dedicated talent scouting support.</p>
       </div>
     </div>
   </section>
 
-  <!-- Professional Coaching Staff Section (Head, Bowling/Batting, Physical Trainer) -->
+  <!-- COACHES SECTION -->
   <section id="coaches">
-    <h2 class="section-title">Our Expert Coaching Staff</h2>
-    <p class="section-subtitle">Guided by experienced mentors in technical mastery, tactical intellect, and athletic conditioning.</p>
+    <div class="section-label reveal"><i class="fas fa-user-tie"></i> Our Team</div>
+    <h2 class="section-title reveal">Our Expert Coaching Staff</h2>
+    <p class="section-subtitle reveal">Guided by experienced mentors in technical mastery, tactical intellect, and athletic conditioning.</p>
     
     <div class="grid-3">
-      <!-- Head Coach -->
-      <div class="coach-card">
-        <img class="coach-img" src="assets/head-coach.jpg" alt="Head Coach" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';">
+      <div class="coach-card reveal tilt">
+        <div class="coach-img-wrap">
+          <img class="coach-img" src="assets/head-coach.jpg" alt="Head Coach" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';">
+        </div>
         <div class="coach-info">
           <div class="coach-role">Head Cricket Coach</div>
-          <div class="coach-name">Coach Gaurav shahi</div>
+          <div class="coach-name">Coach Gaurav Shahi</div>
           <div class="coach-desc">Former First-Class cricketer with 12+ years of coaching experience. Oversees technical development, video biomechanics analysis, and match strategy.</div>
         </div>
       </div>
 
-      <!-- Bowling & Batting Specialist Coach -->
-      <div class="coach-card">
-        <img class="coach-img" src="assets/bowling-batting-coach.jpg" alt="Bowling and Batting Coach" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80';">
+      <div class="coach-card reveal reveal-delay-1 tilt">
+        <div class="coach-img-wrap">
+          <img class="coach-img" src="assets/bowling-batting-coach.jpg" alt="Bowling and Batting Coach" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80';">
+        </div>
         <div class="coach-info">
-          <div class="coach-role">Bowling & Batting Specialist</div>
-          <div class="coach-name">Coach Vinit gupta </div>
+          <div class="coach-role">Bowling &amp; Batting Specialist</div>
+          <div class="coach-name">Coach Vinit Gupta</div>
           <div class="coach-desc">Specializes in seam/spin variations, batting wrist mechanics, shot selection under pressure, and technical net drills.</div>
         </div>
       </div>
 
-      <!-- Physical Conditioning & Fitness Trainer -->
-      <div class="coach-card">
-        <img class="coach-img" src="assets/physical-trainer.jpg" alt="Physical Fitness Trainer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80';">
+      <div class="coach-card reveal reveal-delay-2 tilt">
+        <div class="coach-img-wrap">
+          <img class="coach-img" src="assets/physical-trainer.jpg" alt="Physical Fitness Trainer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80';">
+        </div>
         <div class="coach-info">
-          <div class="coach-role">Head Physical & Strength Trainer</div>
-          <div class="coach-name">Trainer Jitu Kanojiya </div>
+          <div class="coach-role">Head Physical &amp; Strength Trainer</div>
+          <div class="coach-name">Trainer Jitu Kanojiya</div>
           <div class="coach-desc">Certified strength and conditioning expert. Focuses on speed agility, core endurance, injury prevention, and fast bowler stamina.</div>
         </div>
       </div>
     </div>
   </section>
 
-<!-- Top Players / Star Athletes Showcase Section -->
-  <section id="top-players">
-    <h2 class="section-title">Top Academy Athletes</h2>
-    <p class="section-subtitle">Celebrating our standout performers leading in runs, wickets, and tournament victories.</p>
-    <h3 class="section-title">SENIORS</h3>
+  <!-- GLOBAL PLAYERS SECTION -->
+  <section id="global-players">
+    <div class="section-label reveal"><i class="fas fa-globe"></i> Global Reach</div>
+    <h2 class="section-title reveal">OUR PLAYERS, GLOBAL REACH</h2>
+    <p class="section-subtitle reveal">From Mumbai to international cricket grounds, our academy players are showcasing their talent across cities, states, and countries.</p>
+
     <div class="grid-3">
-      <!-- Player 1: Top Batsman -->
-      <div class="player-card">
+      <div class="player-card reveal tilt">
+        <div class="player-badge">UTTAR PRADESH</div>
+        <img class="player-img" src="assets/player1.jpg" alt="Player 1" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80';">
+        <div class="player-info">
+          <div class="player-name">VINAYAK RAI </div>
+          <div class="player-category">Top-order Batsman </div>
+          <div class="player-stats">
+            <div class="stat-box"><div class="stat-val">CAMP U-14 UPCA</div><div class="stat-lbl">In 120 </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card reveal reveal-delay-1 tilt">
+        <div class="player-badge">UTTAR PRADESH </div>
+        <img class="player-img" src="assets/player4.jpg" alt="Player 2" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80';">
+        <div class="player-info">
+          <div class="player-name">AKSHAT CHATURVEDI </div>
+          <div class="player-category">Right-Arm| Medium</div>
+          <div class="player-stats">
+            <div class="stat-box"><div class="stat-val">CAMP U-14 / U-16  UPCA</div><div class="stat-lbl">In 120 & 60 </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card reveal reveal-delay-2 tilt">
+        <div class="player-badge">UTTAR PRADESH  </div>
+        <img class="player-img" src="assets/global3.jpg" alt="Player 3" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=600&q=80';">
+        <div class="player-info">
+          <div class="player-name">RAJAT GUPTA </div>
+          <div class="player-category">Right-Arm | off-Spin</div>
+          <div class="player-stats">
+            <div class="stat-box"><div class="stat-val">CAMP U-16 & U-19 UPCA </div><div class="stat-lbl">In 120 & 60 </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card reveal tilt">
+        <div class="player-badge">National Level</div>
+        <img class="player-img" src="assets/global4.jpg" alt="Player 4" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';">
+        <div class="player-info">
+          <div class="player-name">PLAYER NAME 4</div>
+          <div class="player-category">Cricket Player</div>
+          <div class="player-stats">
+            <div class="stat-box"><div class="stat-val">India</div><div class="stat-lbl">Playing In</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card reveal reveal-delay-1 tilt">
+        <div class="player-badge">International</div>
+        <img class="player-img" src="assets/global5.jpg" alt="Player 5" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80';">
+        <div class="player-info">
+          <div class="player-name">PLAYER NAME 5</div>
+          <div class="player-category">Cricket Player</div>
+          <div class="player-stats">
+            <div class="stat-box"><div class="stat-val">Country</div><div class="stat-lbl">Playing In</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card reveal reveal-delay-2 tilt">
+        <div class="player-badge">District Level</div>
+        <img class="player-img" src="assets/global6.jpg" alt="Player 6" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80';">
+        <div class="player-info">
+          <div class="player-name">PLAYER NAME 6</div>
+          <div class="player-category">Cricket Player</div>
+          <div class="player-stats">
+            <div class="stat-box"><div class="stat-val">District</div><div class="stat-lbl">Playing In</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP PLAYERS SECTION -->
+  <section id="top-players">
+    <div class="section-label reveal"><i class="fas fa-medal"></i> Star Athletes</div>
+    <h2 class="section-title reveal">Top Academy Athletes</h2>
+    <p class="section-subtitle reveal">Celebrating our standout performers leading in runs, wickets, and tournament victories.</p>
+    
+    <h3 class="section-title reveal" style="font-size: 1.4rem; margin-top: 20px; margin-bottom: 30px; letter-spacing: -0.5px;">SENIORS</h3>
+    <div class="grid-3">
+      <div class="player-card reveal tilt">
         <div class="player-badge">Top Batsman</div>
         <img class="player-img" src="assets/player1.jpg" alt="Vinayak Rai" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80';">
         <div class="player-info">
           <div class="player-name">VINAYAK RAI</div>
           <div class="player-category">Under 19 | Opening Batsman</div>
           <div class="player-stats">
-            <div class="stat-box">
-              <div class="stat-val">3733</div>
-              <div class="stat-lbl">Runs</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">30</div>
-              <div class="stat-lbl">Average</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">5</div>
-              <div class="stat-lbl">100s</div>
-            </div>
+            <div class="stat-box"><div class="stat-val">3733</div><div class="stat-lbl">Runs</div></div>
+            <div class="stat-box"><div class="stat-val">30</div><div class="stat-lbl">Average</div></div>
+            <div class="stat-box"><div class="stat-val">5</div><div class="stat-lbl">100s</div></div>
           </div>
         </div>
       </div>
 
-      <!-- Player 2: Wicketkeeper Batsman -->
-      <div class="player-card">
+      <div class="player-card reveal reveal-delay-1 tilt">
         <div class="player-badge">Top Batsman</div>
         <img class="player-img" src="assets/player2.jpg" alt="Abhinav Tiwari" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80';">
         <div class="player-info">
           <div class="player-name">ABHINAV TIWARI</div>
           <div class="player-category">Under 19 | Wicketkeeper (C)</div>
           <div class="player-stats">
-            <div class="stat-box">
-              <div class="stat-val">4218</div>
-              <div class="stat-lbl">RUNS</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">40</div>
-              <div class="stat-lbl">AVERAGE</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">13</div>
-              <div class="stat-lbl">100S</div>
-            </div>
+            <div class="stat-box"><div class="stat-val">4218</div><div class="stat-lbl">RUNS</div></div>
+            <div class="stat-box"><div class="stat-val">40</div><div class="stat-lbl">AVERAGE</div></div>
+            <div class="stat-box"><div class="stat-val">13</div><div class="stat-lbl">100S</div></div>
           </div>
         </div>
       </div>
 
-      <!-- Player 3: Best Bowler -->
-      <div class="player-card">
-        <div class="player-badge">Best BOWLER</div>
+      <div class="player-card reveal reveal-delay-2 tilt">
+        <div class="player-badge">Best Bowler</div>
         <img class="player-img" src="assets/player3.jpg" alt="Kishan Yadav" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=600&q=80';">
         <div class="player-info">
           <div class="player-name">KISHAN YADAV</div>
           <div class="player-category">Under 19 | Right-Arm Medium</div>
           <div class="player-stats">
-            <div class="stat-box">
-              <div class="stat-val">5.82</div>
-              <div class="stat-lbl">Economy</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">88</div>
-              <div class="stat-lbl">Wickets</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">77</div>
-              <div class="stat-lbl">Matches</div>
-            </div>
+            <div class="stat-box"><div class="stat-val">5.82</div><div class="stat-lbl">Economy</div></div>
+            <div class="stat-box"><div class="stat-val">88</div><div class="stat-lbl">Wickets</div></div>
+            <div class="stat-box"><div class="stat-val">77</div><div class="stat-lbl">Matches</div></div>
           </div>
         </div>
       </div>
 
-      <!-- Player 4: Top All-Rounder (NEWLY ADDED) -->
-      <div class="player-card">
-        <div class="player-badge">Top BOWLER</div>
-        <img class="player-img" src="assets/player4.jpg" alt="Rohan Singh" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';">
+      <div class="player-card reveal tilt">
+        <div class="player-badge">Top Bowler</div>
+        <img class="player-img" src="assets/player4.jpg" alt="Akshat" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';">
         <div class="player-info">
           <div class="player-name">AKSHAT</div>
-          <div class="player-category">Under 19 |Right-Arm Medium</div>
+          <div class="player-category">Under 19 | Right-Arm Medium</div>
           <div class="player-stats">
-            <div class="stat-box">
-              <div class="stat-val">4.8</div>
-              <div class="stat-lbl">Economy</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">217</div>
-              <div class="stat-lbl">Wickets</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">133</div>
-              <div class="stat-lbl">Matches</div>
-            </div>
+            <div class="stat-box"><div class="stat-val">4.8</div><div class="stat-lbl">Economy</div></div>
+            <div class="stat-box"><div class="stat-val">217</div><div class="stat-lbl">Wickets</div></div>
+            <div class="stat-box"><div class="stat-val">133</div><div class="stat-lbl">Matches</div></div>
           </div>
         </div>
       </div>
     </div>
-  </section>
-    
-  </section>
- <!---<section id="top-players">
-   <h3 class="section-title">JUNIORS</h3>
+
+    <h3 class="section-title reveal" style="font-size: 1.4rem; margin-top: 60px; margin-bottom: 30px; letter-spacing: -0.5px;">JUNIORS</h3>
     <div class="grid-3">
-       Player 1: Top Batsman --
-      <div class="player-card">
+      <div class="player-card reveal tilt">
         <div class="player-badge">Top Batsman</div>
         <img class="player-img" src="assets/player1.jpg" alt="Aarav Sharma" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80';">
         <div class="player-info">
           <div class="player-name">Aarav Sharma</div>
           <div class="player-category">Under 19 | Opening Batsman</div>
           <div class="player-stats">
-            <div class="stat-box">
-              <div class="stat-val">840</div>
-              <div class="stat-lbl">Runs</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">64.6</div>
-              <div class="stat-lbl">Average</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">3</div>
-              <div class="stat-lbl">100s</div>
-            </div>
+            <div class="stat-box"><div class="stat-val">840</div><div class="stat-lbl">Runs</div></div>
+            <div class="stat-box"><div class="stat-val">64.6</div><div class="stat-lbl">Average</div></div>
+            <div class="stat-box"><div class="stat-val">3</div><div class="stat-lbl">100s</div></div>
           </div>
         </div>
       </div>
 
-      Player 2: Top Fast Bowler -
-      <div class="player-card">
+      <div class="player-card reveal reveal-delay-1 tilt">
         <div class="player-badge">Top Bowler</div>
         <img class="player-img" src="assets/player2.jpg" alt="Rohan Yadav" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80';">
         <div class="player-info">
           <div class="player-name">Rohan Yadav</div>
           <div class="player-category">Under 19 | Right-Arm Fast</div>
           <div class="player-stats">
-            <div class="stat-box">
-              <div class="stat-val">42</div>
-              <div class="stat-lbl">Wickets</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">3.8</div>
-              <div class="stat-lbl">Economy</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">138</div>
-              <div class="stat-lbl">Max KPH</div>
-            </div>
+            <div class="stat-box"><div class="stat-val">42</div><div class="stat-lbl">Wickets</div></div>
+            <div class="stat-box"><div class="stat-val">3.8</div><div class="stat-lbl">Economy</div></div>
+            <div class="stat-box"><div class="stat-val">138</div><div class="stat-lbl">Max KPH</div></div>
           </div>
         </div>
       </div>
 
-       Player 3: Top All-Rounder 
-      <div class="player-card">
+      <div class="player-card reveal reveal-delay-2 tilt">
         <div class="player-badge">Best All-Rounder</div>
         <img class="player-img" src="assets/player3.jpg" alt="Kunal Gupta" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=600&q=80';">
         <div class="player-info">
           <div class="player-name">Kunal Gupta</div>
           <div class="player-category">Under 16 | All-Rounder</div>
           <div class="player-stats">
-            <div class="stat-box">
-              <div class="stat-val">520</div>
-              <div class="stat-lbl">Runs</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">28</div>
-              <div class="stat-lbl">Wickets</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val">14</div>
-              <div class="stat-lbl">Matches</div>
-            </div>
+            <div class="stat-box"><div class="stat-val">520</div><div class="stat-lbl">Runs</div></div>
+            <div class="stat-box"><div class="stat-val">28</div><div class="stat-lbl">Wickets</div></div>
+            <div class="stat-box"><div class="stat-val">14</div><div class="stat-lbl">Matches</div></div>
           </div>
         </div>
       </div>
     </div>
-    
-    
-  </section> -->
+  </section>
 
-  <!-- Media & Live Action Section -->
+  <!-- MEDIA & LIVE SECTION -->
   <section id="gallery">
-    <h2 class="section-title">Media & Live Action</h2>
-    <p class="section-subtitle">Highlights from our daily practice sessions, player drills, and live match broadcasts.</p>
+    <div class="section-label reveal"><i class="fas fa-photo-film"></i> Media Hub</div>
+    <h2 class="section-title reveal">Media &amp; Live Action</h2>
+    <p class="section-subtitle reveal">Highlights from our daily practice sessions, player drills, and live match broadcasts.</p>
 
-    <div class="gallery-tabs">
+    <div class="gallery-tabs reveal">
       <button class="tab-btn active" onclick="switchTab('photos', event)">Photos</button>
       <button class="tab-btn" onclick="switchTab('videos', event)">Videos</button>
       <button class="tab-btn" onclick="switchTab('live', event)">Live Stream</button>
@@ -523,228 +829,164 @@
         <img src="assets/training1.jpg" alt="Turf Practice Session" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80';">
         <div class="media-card-body">
           <h4>EVERY SUNDAY MATCHES</h4>
-          <p style="font-size:0.88rem; color:#666;">Competitive Sunday matches to build skills, teamwork, and match-day confidence.</p>
+          <p>Competitive Sunday matches to build skills, teamwork, and match-day confidence.</p>
         </div>
       </div>
       <div class="media-card">
         <img src="assets/training2.jpg" alt="Turf Practice Session" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80';">
         <div class="media-card-body">
           <h4>U-14 WINNER TROPHY 2026</h4>
-          <p style="font-size:0.88rem; color:#666;">Celebrating our young champions and their outstanding tournament victory </p>
+          <p>Celebrating our young champions and their outstanding tournament victory.</p>
         </div>
       </div>
       <div class="media-card">
         <img src="assets/training3.jpg" alt="Turf Practice Session" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80';">
         <div class="media-card-body">
-          <h4>U-14 WINNING MOMENTS </h4>
-          <p style="font-size:0.88rem; color:#666;">Capturing the joy, teamwork, and pride behind our U-14 victory</p>
+          <h4>U-14 WINNING MOMENTS</h4>
+          <p>Capturing the joy, teamwork, and pride behind our U-14 victory.</p>
         </div>
       </div>
-       <div class="media-card">
+      <div class="media-card">
         <img src="assets/training4.jpg" alt="Turf Practice Session" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80';">
         <div class="media-card-body">
           <h4>SENIORS OF STAR XI CRICKET ACADEMY</h4>
-          <p style="font-size:0.88rem; color:#666;">Experienced players leading the way with passion, discipline, and sportsmanship.</p>
+          <p>Experienced players leading the way with passion, discipline, and sportsmanship.</p>
         </div>
       </div>
-       <div class="media-card">
+      <div class="media-card">
         <img src="assets/training5.jpg" alt="Turf Practice Session" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80';">
         <div class="media-card-body">
           <h4>JUNIORS U-14 BATCH (2026)</h4>
-          <p style="font-size:0.88rem; color:#666;">Nurturing young talent through dedicated training and competitive cricket.</p>
+          <p>Nurturing young talent through dedicated training and competitive cricket.</p>
         </div>
       </div>
       <div class="media-card">
         <img src="assets/match1.jpg" alt="Match Action" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=600&q=80';">
         <div class="media-card-body">
-          <h4> SENIORS U-19 BATCH (2026)</h4>
-          <p style="font-size:0.88rem; color:#666;">Preparing future champions through hard work, teamwork, and tournament experience.</p>
+          <h4>SENIORS U-19 BATCH (2026)</h4>
+          <p>Preparing future champions through hard work, teamwork, and tournament experience.</p>
         </div>
       </div>
     </div>
 
-<div id="videos" class="tab-content">
-  <div class="grid-3">
-
-    <!-- Video 1: Existing video -->
-    <div class="media-card">
-      <a href="https://www.youtube.com/watch?v=YJLkltgP_xY"
-         target="_blank" rel="noopener noreferrer"
-         style="display:block;text-decoration:none;">
-        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;">
-          <img src="https://img.youtube.com/vi/YJLkltgP_xY/hqdefault.jpg"
-               alt="Batting match vlog"
-               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
-          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
+    <div id="videos" class="tab-content">
+      <div class="grid-3">
+        <div class="media-card">
+          <a href="https://www.youtube.com/watch?v=YJLkltgP_xY" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;">
+            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+              <img src="https://img.youtube.com/vi/YJLkltgP_xY/hqdefault.jpg" alt="Batting match vlog" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
+              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
+            </div>
+          </a>
+          <div class="media-card-body">
+            <h4>Batting on a Spin Wicket 🏏🔥</h4>
+            <p>60 runs off 40 balls — match vlog.</p>
+          </div>
         </div>
-      </a>
-      <div class="media-card-body">
-        <h4>Batting on a Spin Wicket 🏏🔥</h4>
-        <p>60 runs off 40 balls — match vlog.</p>
-      </div>
-    </div>
 
-    <!-- Video 2: Replace VIDEO_ID_2 -->
-    <div class="media-card">
-      <a href="https://youtu.be/byvdNAmXRg4"
-         target="_blank" rel="noopener noreferrer"
-         style="display:block;text-decoration:none;">
-        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;">
-          <img src="https://img.youtube.com/vi/byvdNAmXRg4/hqdefault.jpg"
-               alt="Bowling practice"
-               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
-          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
+        <div class="media-card">
+          <a href="https://youtu.be/byvdNAmXRg4" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;">
+            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+              <img src="https://img.youtube.com/vi/byvdNAmXRg4/hqdefault.jpg" alt="Bowling practice" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
+              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
+            </div>
+          </a>
+          <div class="media-card-body">
+            <h4>Wicket keeping drill against spinner for beginners 🔥</h4>
+            <p>Improve reflexes and advance wicket keeping.</p>
+          </div>
         </div>
-      </a>
-      <div class="media-card-body">
-        <h4>wicket keeping drill against spinner for beginners 🔥</h4>
-        <p>Improve reflexes and advance wicket keeping</p>
-      </div>
-    </div>
 
-    <!-- Video 3: Replace VIDEO_ID_3 -->
-    <div class="media-card">
-      <a href="https://www.youtube.com/watch?v=VIDEO_ID_3"
-         target="_blank" rel="noopener noreferrer"
-         style="display:block;text-decoration:none;">
-        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;">
-          <img src="https://img.youtube.com/vi/VIDEO_ID_3/hqdefault.jpg"
-               alt="Batting training"
-               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
-          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
+        <div class="media-card">
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_3" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;">
+            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+              <img src="https://img.youtube.com/vi/VIDEO_ID_3/hqdefault.jpg" alt="Batting training" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
+              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
+            </div>
+          </a>
+          <div class="media-card-body">
+            <h4>Batting Skills &amp; Drills 🏏</h4>
+            <p>Build timing, footwork and shot selection.</p>
+          </div>
         </div>
-      </a>
-      <div class="media-card-body">
-        <h4>Batting Skills & Drills 🏏</h4>
-        <p>Build timing, footwork and shot selection.</p>
-      </div>
-    </div>
 
-    <!-- Video 4: Replace VIDEO_ID_4 -->
-    <div class="media-card">
-      <a href="https://www.youtube.com/watch?v=VIDEO_ID_4"
-         target="_blank" rel="noopener noreferrer"
-         style="display:block;text-decoration:none;">
-        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;">
-          <img src="https://img.youtube.com/vi/VIDEO_ID_4/hqdefault.jpg"
-               alt="Cricket match highlights"
-               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
-          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
+        <div class="media-card">
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_4" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;">
+            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+              <img src="https://img.youtube.com/vi/VIDEO_ID_4/hqdefault.jpg" alt="Cricket match highlights" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
+              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
+            </div>
+          </a>
+          <div class="media-card-body">
+            <h4>Match Highlights 🏆</h4>
+            <p>Relive the best moments from the match.</p>
+          </div>
         </div>
-      </a>
-      <div class="media-card-body">
-        <h4>Match Highlights 🏆</h4>
-        <p>Relive the best moments from the match.</p>
-      </div>
-    </div>
 
-    <!-- Video 5: Replace VIDEO_ID_5 -->
-    <div class="media-card">
-      <a href="https://www.youtube.com/watch?v=VIDEO_ID_5"
-         target="_blank" rel="noopener noreferrer"
-         style="display:block;text-decoration:none;">
-        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;">
-          <img src="https://img.youtube.com/vi/VIDEO_ID_5/hqdefault.jpg"
-               alt="Cricket academy training"
-               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
-          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
+        <div class="media-card">
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_5" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;">
+            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+              <img src="https://img.youtube.com/vi/VIDEO_ID_5/hqdefault.jpg" alt="Cricket academy training" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
+              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
+            </div>
+          </a>
+          <div class="media-card-body">
+            <h4>STARXI Academy Training 💪</h4>
+            <p>Training sessions, discipline and teamwork.</p>
+          </div>
         </div>
-      </a>
-      <div class="media-card-body">
-        <h4>STARXI Academy Training 💪</h4>
-        <p>Training sessions, discipline and teamwork.</p>
       </div>
     </div>
 
-  </div>
-</div>
+    <div id="live" class="tab-content">
+      <div class="grid-3">
+        <div class="card tilt">
+          <div class="live-badge"><span class="pulse"></span> LIVE NOW</div>
+          <h3>Ghoshi Cricket Academy vs STARXI Cricket Academy</h3>
+          <p style="margin-bottom: 18px;">Live from Academy Ground, Barhalganj, UP.</p>
+          <a href="https://cricheroes.com/scorecard/27817877/individual/ghosi11-vs-star-11-barhalganj/live" target="_blank" rel="noopener noreferrer" class="btn-gold" style="padding: 12px 24px; font-size: 0.9rem;">Watch Live Broadcast →</a>
+        </div>
 
-    
+        <div class="card tilt">
+          <div class="live-badge"><span class="pulse"></span> PAST MATCHES</div>
+          <h3>STARXI Cricket Academy vs Ghoshi XI Academy</h3>
+          <p style="margin-bottom: 18px;">Limited 15 over match.</p>
+          <a href="https://cricheroes.com/scorecard/27823953/individual/ghosi11-vs-star-11-barhalganj/summary" target="_blank" rel="noopener noreferrer" class="btn-gold" style="padding: 12px 24px; font-size: 0.9rem;">Watch Live Broadcast →</a>
+        </div>
 
-    
-<div id="live" class="tab-content">
-  <div class="grid-3">
-
-    <!-- Live Match 1 -->
-    <div class="card">
-      <div class="live-badge">
-        <span class="pulse"></span> LIVE NOW
+        <div class="card tilt">
+          <div class="live-badge"><span class="pulse"></span> PAST MATCHES</div>
+          <h3>STARXI Cricket Academy vs RS Gola Cricket Academy</h3>
+          <p style="margin-bottom: 18px;">Senior Team Cricket Match.</p>
+          <a href="https://cricheroes.com/scorecard/27748129/individual/gola-cricket-academy-vs-star-11-barhalganj/summary" target="_blank" rel="noopener noreferrer" class="btn-gold" style="padding: 12px 24px; font-size: 0.9rem;">Watch Live Broadcast →</a>
+        </div>
       </div>
-      <h3>Ghoshi cricket academy VS starxi cricket academy</h3>
-      <p style="margin-bottom: 15px;">
-        Live from Academy Ground, Barhalganj, UP.
-      </p>
-      <a href="https://cricheroes.com/scorecard/27817877/individual/ghosi11-vs-star-11-barhalganj/live"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="btn-gold"
-         style="padding: 10px 20px; font-size: 0.9rem;">
-        Watch Live Broadcast &rarr;
-      </a>
     </div>
-
-    <!-- Live Match 2 -->
-    <div class="card">
-      <div class="live-badge">
-        <span class="pulse"></span> PAST MATCHES
-      </div>
-      <h3>star xi cricket academy VS ghoshi xi academy</h3>
-      <p style="margin-bottom: 15px;">
-        limited  15 over match 
-      </p>
-      <a href="https://cricheroes.com/scorecard/27823953/individual/ghosi11-vs-star-11-barhalganj/summary"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="btn-gold"
-         style="padding: 10px 20px; font-size: 0.9rem;">
-        Watch Live Broadcast &rarr;
-      </a>
-    </div>
-
-    <!-- Live Match 3 -->
-    <div class="card">
-      <div class="live-badge">
-        <span class="pulse"></span> PAST MATCHES
-      </div>
-      <h3>star xi cricket academy VS rs gola cricket academy</h3>
-      <p style="margin-bottom: 15px;">
-        Senior Team Cricket Match.
-      </p>
-      <a href="https://cricheroes.com/scorecard/27748129/individual/gola-cricket-academy-vs-star-11-barhalganj/summary"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="btn-gold"
-         style="padding: 10px 20px; font-size: 0.9rem;">
-        Watch Live Broadcast &rarr;
-      </a>
-    </div>
-
-  </div>
-</div>
-
   </section>
 
-  <!-- Admission Form Section -->
+  <!-- ADMISSION SECTION -->
   <section id="admission">
-    <h2 class="section-title">Admission Enquiry</h2>
-    <p class="section-subtitle">Secure your slot for trial sessions and academy admissions.</p>
+    <div class="section-label reveal"><i class="fas fa-clipboard-check"></i> Join Us</div>
+    <h2 class="section-title reveal">Admission Enquiry</h2>
+    <p class="section-subtitle reveal">Secure your slot for trial sessions and academy admissions.</p>
     
-    <div class="form-container">
-      <form id="enquiryForm" action="https://formsubmit.co/starxicricketacademy@gmail.com" method="POST"></form>
+    <div class="form-container reveal tilt">
+      <form id="enquiryForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="b0b08dac-9b5d-437e-b25f-5b3483060f5b">
         <div class="form-group">
-          <label for="full_name">Full Name *</label>
+          <label for="full_name">Full Name <span class="required">*</span></label>
           <input type="text" id="full_name" name="full_name" placeholder="Enter student's full name" required>
         </div>
         <div class="form-group">
-          <label for="phone">Phone Number *</label>
+          <label for="phone">Phone Number <span class="required">*</span></label>
           <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
         </div>
         <div class="form-group">
-          <label for="email">Email Address *</label>
+          <label for="email">Email Address <span class="required">*</span></label>
           <input type="email" id="email" name="email" placeholder="example@domain.com" required>
         </div>
         <div class="form-group">
-          <label for="age_category">Age Category *</label>
+          <label for="age_category">Age Category <span class="required">*</span></label>
           <select id="age_category" name="age_category" required>
             <option value="" disabled selected>Select age group</option>
             <option value="Under 13">Under 13</option>
@@ -757,13 +999,16 @@
           <label for="notes">Player Details / Primary Speciality</label>
           <textarea id="notes" name="notes" rows="4" placeholder="E.g. Right-arm fast bowler, batting all-rounder, past experience..."></textarea>
         </div>
-        <button type="submit" id="submitBtn" class="btn-submit">Submit Enquiry Application</button>
+        <button type="submit" id="submitBtn" class="btn-submit">
+          <i class="fas fa-paper-plane"></i>
+          Submit Enquiry Application
+        </button>
         <div id="formStatus" class="form-status"></div>
       </form>
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer>
     <div class="footer-wrapper">
       <div class="footer-grid">
@@ -772,31 +1017,178 @@
           <p>Barhalganj, Chillupar,<br>Uttar Pradesh 273402, India.</p>
         </div>
         <div>
-          <h4>Contact & Socials</h4>
+          <h4>Contact &amp; Socials</h4>
           <p>Instagram: <a href="https://instagram.com" target="_blank" rel="noopener">@starxicricketacademy</a></p>
-          <p>YouTube: <a href="https://www.youtube.com/@starxicricketacademy" target="_blank" rel="noopener">STARXI cricket Academy Channel</a></p>
+          <p>YouTube: <a href="https://www.youtube.com/@starxicricketacademy" target="_blank" rel="noopener">STARXI Cricket Academy Channel</a></p>
+          <div class="footer-socials">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@starxicricketacademy" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://wa.me/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          </div>
         </div>
         <div>
-          <h4>Location & Directions</h4>
-          <p><a href="https://maps.app.goo.gl/rYTwuMW6xMXApnuP6" target="_blank" rel="noopener" style="color: var(--accent-gold); font-weight: 600;">Open Location on Google Maps &rarr;</a></p>
+          <h4>Location &amp; Directions</h4>
+          <p><a href="https://maps.app.goo.gl/rYTwuMW6xMXApnuP6" target="_blank" rel="noopener" style="color: var(--accent-gold); font-weight: 600;">Open Location on Google Maps →</a></p>
+          <p style="margin-top: 10px; font-size: 0.85rem;">Open daily from 6:00 AM to 7:00 PM</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 STARXI Cricket Academy. All rights reserved.</p>
+        <p>&copy; 2026 STARXI Cricket Academy. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent-gold);"></i> for the love of cricket.</p>
       </div>
     </div>
   </footer>
 
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
   <script>
-    // Hero Slider Functionality
+    /* ============================================================
+       MAGNETIC NAV PILL
+    ============================================================ */
+    const navLinks = document.querySelectorAll('nav ul li a');
+    const navPill = document.querySelector('.nav-pill');
+    
+    if (navPill && window.innerWidth > 820) {
+      navLinks.forEach(link => {
+        link.addEventListener('mouseenter', (e) => {
+          const rect = link.getBoundingClientRect();
+          const parentRect = link.closest('ul').getBoundingClientRect();
+          
+          const left = rect.left - parentRect.left;
+          const width = rect.width;
+          
+          navPill.style.width = `${width}px`;
+          navPill.style.transform = `translate(${left}px, -50%)`;
+        });
+      });
+
+      const navList = document.querySelector('nav ul');
+      navList.addEventListener('mouseleave', () => {
+        navPill.style.width = '0px';
+      });
+    }
+
+    /* ============================================================
+       CUSTOM CURSOR & MAGNETIC BUTTONS (DESKTOP ONLY)
+    ============================================================ */
+    if (window.matchMedia('(pointer: fine)').matches) {
+      const dot = document.querySelector('.cursor-dot');
+      const ring = document.querySelector('.cursor-ring');
+      let mouseX = 0, mouseY = 0;
+      let ringX = 0, ringY = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX; mouseY = e.clientY;
+        dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+      });
+
+      function animateRing() {
+        ringX += (mouseX - ringX) * 0.15;
+        ringY += (mouseY - ringY) * 0.15;
+        ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
+
+      const hoverTargets = document.querySelectorAll('a, button, .tilt, input, select, textarea');
+      hoverTargets.forEach(el => {
+        el.addEventListener('mouseenter', () => { ring.classList.add('hovering'); dot.classList.add('hovering'); });
+        el.addEventListener('mouseleave', () => { ring.classList.remove('hovering'); dot.classList.remove('hovering'); });
+      });
+
+      const magnetics = document.querySelectorAll('.magnetic');
+      magnetics.forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px) scale(1.05)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = `translate(0px, 0px) scale(1)`;
+        });
+      });
+    }
+
+    /* ============================================================
+       3D TILT CARDS
+    ============================================================ */
+    if (window.matchMedia('(pointer: fine)').matches) {
+      const tiltCards = document.querySelectorAll('.tilt');
+      tiltCards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -10;
+          const rotateY = ((x - centerX) / centerX) * 10;
+          
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+          
+          card.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+          card.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+        });
+        
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+        });
+      });
+    }
+
+    /* ============================================================
+       MOBILE TOUCH RIPPLE EFFECT
+    ============================================================ */
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      document.querySelectorAll('a, button, .tilt').forEach(el => {
+        el.addEventListener('touchstart', function(e) {
+          const rect = this.getBoundingClientRect();
+          const x = e.touches[0].clientX - rect.left;
+          const y = e.touches[0].clientY - rect.top;
+          
+          const ripple = document.createElement('span');
+          ripple.classList.add('ripple');
+          ripple.style.left = `${x}px`;
+          ripple.style.top = `${y}px`;
+          ripple.style.width = ripple.style.height = `${Math.max(rect.width, rect.height)}px`;
+          
+          this.appendChild(ripple);
+          
+          setTimeout(() => { ripple.remove(); }, 600);
+        });
+      });
+    }
+
+    /* ============================================================
+       HERO SCROLL PARALLAX
+    ============================================================ */
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const heroContent = document.querySelector('.hero-content');
+      const heroBg = document.querySelector('.hero-slides');
+      
+      if (scrollY < window.innerHeight) {
+        heroContent.style.transform = `translateY(${scrollY * 0.4}px)`;
+        heroContent.style.opacity = 1 - (scrollY / (window.innerHeight * 0.8));
+        heroBg.style.transform = `translateY(${scrollY * 0.2}px)`;
+      }
+    });
+
+    /* ============================================================
+       HERO SLIDER
+    ============================================================ */
     let currentSlide = 0;
     const slides = document.querySelectorAll('.slide');
     const dots = document.querySelectorAll('.dot');
+    let slideInterval;
 
     function setSlide(index) {
       slides.forEach(s => s.classList.remove('active'));
       dots.forEach(d => d.classList.remove('active'));
-      
       currentSlide = index;
       if (slides[currentSlide]) slides[currentSlide].classList.add('active');
       if (dots[currentSlide]) dots[currentSlide].classList.add('active');
@@ -807,73 +1199,397 @@
       setSlide(currentSlide);
     }
 
-    setInterval(autoSlide, 5000);
+    function startSlider() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(autoSlide, 6000);
+    }
+    startSlider();
 
-    // Tab Switching Functionality
+    const hero = document.querySelector('.hero');
+    hero.addEventListener('mouseenter', () => clearInterval(slideInterval));
+    hero.addEventListener('mouseleave', startSlider);
+
+    /* ============================================================
+       TAB SWITCHING
+    ============================================================ */
     function switchTab(tabId, event) {
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
       document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-      
-      if (event && event.target) {
-        event.target.classList.add('active');
-      }
+      if (event && event.target) event.target.classList.add('active');
       const targetContent = document.getElementById(tabId);
-      if (targetContent) {
-        targetContent.classList.add('active');
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    /* ============================================================
+       FORM SUBMISSION (Web3Forms Integration)
+    ============================================================ */
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const statusDiv = document.getElementById('formStatus');
+      const submitBtn = document.getElementById('submitBtn');
+      const originalText = submitBtn.innerHTML;
+
+      statusDiv.className = 'form-status';
+      statusDiv.style.display = 'none';
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+
+      try {
+        // Web3Forms requires JSON format
+        const formData = new FormData(form);
+        const object = Object.fromEntries(formData);
+        const json = JSON.stringify(object);
+
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: json
+        });
+
+        if (!response.ok) throw new Error('Submission failed');
+
+        statusDiv.textContent = 'Thank you! Your enquiry has been submitted successfully.';
+        statusDiv.className = 'form-status success';
+        statusDiv.style.display = 'block';
+        form.reset();
+      } catch (err) {
+        statusDiv.textContent = 'Unable to submit enquiry. Please try again.';
+        statusDiv.className = 'form-status error';
+        statusDiv.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
       }
     }
 
-    // Form Submission Functionality
-    
-async function handleFormSubmit(e) {
-  e.preventDefault();
+    const form = document.getElementById('enquiryForm');
+    if (form) form.addEventListener('submit', handleFormSubmit);
 
-  const form = e.target;
-  const statusDiv = document.getElementById('formStatus');
-  const submitBtn = document.getElementById('submitBtn');
+    /* ============================================================
+       MOBILE MENU
+    ============================================================ */
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
 
-  statusDiv.className = 'form-status';
-  statusDiv.style.display = 'none';
+    if (menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        mainNav.classList.toggle('open');
+      });
+    }
 
-  if (!form.checkValidity()) {
-    form.reportValidity();
-    return;
-  }
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = 'Submitting Application...';
-
-  try {
-    const response = await fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: {
-        Accept: 'application/json'
-      }
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        mainNav.classList.remove('open');
+      });
     });
 
-    if (!response.ok) {
-      throw new Error('Submission failed');
+    /* ============================================================
+       SCROLL PROGRESS & HEADER SHRINK
+    ============================================================ */
+    const scrollProgress = document.getElementById('scrollProgress');
+    const mainHeader = document.getElementById('mainHeader');
+    const backToTop = document.getElementById('backToTop');
+
+    function onScroll() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      
+      scrollProgress.style.width = progress + '%';
+      
+      if (scrollTop > 40) {
+        mainHeader.classList.add('scrolled');
+      } else {
+        mainHeader.classList.remove('scrolled');
+      }
+      
+      if (scrollTop > 600) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    }
+    
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       SCROLL REVEAL ANIMATIONS
+    ============================================================ */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { 
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    /* ============================================================
+       HERO STAT COUNT-UP ANIMATION
+    ============================================================ */
+    function animateCount(el) {
+      const target = parseInt(el.getAttribute('data-count'), 10);
+      const duration = 1800;
+      const start = performance.now();
+      
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - (1 - progress) * (1 - progress);
+        const current = Math.floor(eased * target);
+        el.textContent = current;
+        
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          el.textContent = target;
+        }
+      }
+      requestAnimationFrame(update);
     }
 
-    statusDiv.textContent =
-      'Thank you! Your enquiry has been submitted successfully.';
-    statusDiv.className = 'form-status success';
-    statusDiv.style.display = 'block';
-    form.reset();
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          statObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
 
-  } catch (err) {
-    statusDiv.textContent =
-      'Unable to submit enquiry. Please try again.';
-    statusDiv.className = 'form-status error';
-    statusDiv.style.display = 'block';
+    document.querySelectorAll('[data-count]').forEach(el => {
+      statObserver.observe(el);
+    });
 
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Submit Enquiry Application';
-  }
-}
+    /* ============================================================
+       ANIMATED BACKGROUND (FLOATING BATS, BALLS & PARTICLES)
+    ============================================================ */
+    (function initBgCanvas() {
+      const canvas = document.getElementById('bg-canvas');
+      if (!canvas) return;
+      
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+      
+      const PARTICLE_COUNT = 30;
+      const MAX_DIST = 160;
+      const COLORS = ['rgba(23, 105, 255, 0.45)', 'rgba(23, 105, 255, 0.25)', 'rgba(255, 184, 0, 0.25)'];
+      
+      let mouse = { x: -1000, y: -1000 };
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      
+      if (reduceMotion) return;
+      
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          r: Math.random() * 2 + 1,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)]
+        });
+      }
 
+      const floaters = [];
+      const FLOATER_COUNT = 15;
+      
+      for (let i = 0; i < FLOATER_COUNT; i++) {
+        floaters.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: (Math.random() - 0.5) * 0.6,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.02,
+          scale: Math.random() * 0.4 + 0.3,
+          type: Math.random() > 0.5 ? 'bat' : 'ball',
+          opacity: Math.random() * 0.3 + 0.1
+        });
+      }
+
+      function drawBall(x, y, r) {
+        const grad = ctx.createRadialGradient(x - r/3, y - r/3, r/10, x, y, r);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.4)');
+        grad.addColorStop(0.2, 'rgba(220, 20, 60, 0.6)');
+        grad.addColorStop(1, 'rgba(100, 0, 0, 0.7)');
+        
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+        ctx.lineWidth = r * 0.15;
+        ctx.arc(x, y, r * 0.7, Math.PI * 0.2, Math.PI * 0.8);
+        ctx.stroke();
+      }
+      
+      function drawBat(x, y, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        
+        ctx.fillStyle = 'rgba(60, 40, 20, 0.6)';
+        ctx.fillRect(-3, -40, 6, 25);
+        
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+        for (let i = 0; i < 5; i++) {
+          ctx.fillRect(-3, -35 + (i * 5), 6, 2);
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(-15, -15);
+        ctx.lineTo(15, -15);
+        ctx.lineTo(18, 45);
+        ctx.quadraticCurveTo(0, 55, -18, 45);
+        ctx.closePath();
+        
+        const grad = ctx.createLinearGradient(-15, -15, 15, 45);
+        grad.addColorStop(0, 'rgba(230, 200, 160, 0.5)');
+        grad.addColorStop(1, 'rgba(180, 140, 100, 0.5)');
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(100, 60, 30, 0.4)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        
+        ctx.restore();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            
+            if (dist < MAX_DIST) {
+              const opacity = (1 - dist / MAX_DIST) * 0.15;
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(23, 105, 255, ${opacity})`;
+              ctx.lineWidth = 0.6;
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+        
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+          
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        });
+
+        floaters.forEach(f => {
+          const dx = f.x - mouse.x;
+          const dy = f.y - mouse.y;
+          const distToMouse = Math.sqrt(dx * dx + dy * dy);
+          if (distToMouse < 150) {
+            const force = (150 - distToMouse) / 150;
+            f.x += (dx / distToMouse) * force * 2;
+            f.y += (dy / distToMouse) * force * 2;
+          }
+
+          f.x += f.vx;
+          f.y += f.vy;
+          f.rotation += f.rotSpeed;
+          
+          if (f.x < -50) f.x = width + 50;
+          if (f.x > width + 50) f.x = -50;
+          if (f.y < -50) f.y = height + 50;
+          if (f.y > height + 50) f.y = -50;
+
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.rotation);
+          ctx.globalAlpha = f.opacity;
+          
+          if (f.type === 'bat') {
+            drawBat(0, 0, f.scale);
+          } else {
+            drawBall(0, 0, 12 * f.scale);
+          }
+          
+          ctx.restore();
+        });
+        
+        requestAnimationFrame(animate);
+      }
+      
+      animate();
+    })();
+
+    /* ============================================================
+       SMOOTH ANCHOR SCROLLING
+    ============================================================ */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          const headerOffset = 80;
+          const elementPosition = target.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+          
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
   </script>
 </body>
 </html>

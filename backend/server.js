@@ -2,35 +2,52 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
+// Import Routers
+const authRouter = require('./routes/auth');
 const enquiriesRouter = require('./routes/enquiries');
 const mediaRouter = require('./routes/media');
+const playersRouter = require('./routes/players');
+const coachesRouter = require('./routes/coaches');
+const tournamentsRouter = require('./routes/tournaments');
+
+// Import Middleware
+const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 
+// Middleware
+const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:3000').split(',');
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || '*',
-  methods: ['GET', 'POST', 'OPTIONS'],
+  origin: (origin, cb) => {
+    if (!origin || allowedOrigins.includes(origin) || process.env.NODE_ENV === 'development') {
+      return cb(null, true);
+    }
+    cb(new Error('CORS blocked'));
+  },
+  methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
-app.use(express.json());
+app.use(express.json({ limit: '1mb' }));
 
-// API Routes
+// Routes
+app.use('/api/auth', authRouter);
 app.use('/api/enquiries', enquiriesRouter);
 app.use('/api/media', mediaRouter);
+app.use('/api/players', playersRouter);
+app.use('/api/coaches', coachesRouter);
+app.use('/api/tournaments', tournamentsRouter);
 
-// Health check endpoint
+// Health Check
 app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'ok', service: 'STARXI Backend', timestamp: new Date().toISOString() });
+  res.json({ status: 'ok', service: 'STARXI Backend', version: '2.0', timestamp: new Date().toISOString() });
 });
 
-// Global Error Handler
-app.use((err, req, res, next) => {
-  console.error('Unhandled Error:', err);
-  res.status(500).json({ error: 'Internal Server Error', message: err.message });
-});
+// Error Handling
+app.use(notFound);
+app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`[STARXI] Backend Server running on port ${PORT}`);
+  console.log(`[STARXI] Server running on port ${PORT} ✓`);
 });
