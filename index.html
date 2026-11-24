@@ -6,15 +6,19 @@
   <meta name="theme-color" content="#0A1E3C">
   <title>STARXI Cricket Academy | Barhalganj, Chillupar, UP</title>
   <meta name="description" content="STARXI Cricket Academy in Barhalganj, Chillupar, UP. Premier turf wickets, expert coaching staff, video biomechanics analysis, top players showcase, and structured tournament pathways.">
-  
+  <meta name="google-adsense-account" content="ca-pub-8935031969968317">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=Space+Grotesk:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
+  <link rel="icon" type="image/jpeg" href="assets/favicon.png">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8935031969968317" crossorigin="anonymous"></script>
+
   <style>
     /* ============================================================
-       DESIGN SYSTEM — ULTRA UPGRADE
+       DESIGN SYSTEM
     ============================================================ */
     :root {
       --bg-white: #FFFFFF;
@@ -29,25 +33,26 @@
       --accent-gold: #FFB800;
       --accent-gold-light: #FFD45E;
       --accent-cyan: #00E5FF;
+      --accent-pink: #FF3D8B;
+      --accent-lime: #B6FF3D;
       --error-red: #DC3545;
-      
+
       --surface-glass: rgba(255, 255, 255, 0.72);
       --border-color: #D8E6FF;
       --border-light: #E8F0FE;
-      
+
       --shadow-sm: 0 2px 12px rgba(10, 30, 60, 0.05);
       --shadow-md: 0 8px 30px rgba(10, 30, 60, 0.07);
       --shadow-lg: 0 16px 48px rgba(10, 30, 60, 0.10);
       --shadow-glow-blue: 0 8px 32px rgba(23, 105, 255, 0.35);
       --shadow-glow-gold: 0 8px 32px rgba(255, 184, 0, 0.45);
-      --shadow-glow-cyan: 0 8px 32px rgba(0, 229, 255, 0.35);
-      
+
       --radius-sm: 10px;
       --radius-md: 14px;
       --radius-lg: 20px;
       --radius-xl: 28px;
       --radius-full: 999px;
-      
+
       --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -56,13 +61,13 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
-    body { 
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
-      background-color: var(--bg-white); color: var(--text-navy); 
-      line-height: 1.7; overflow-x: hidden; 
-      -webkit-font-smoothing: antialiased; 
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-white); color: var(--text-navy);
+      line-height: 1.7; overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
-      position: relative; 
+      position: relative;
     }
     a { text-decoration: none; color: inherit; transition: color 0.25s var(--ease-smooth); }
     img { max-width: 100%; display: block; }
@@ -82,11 +87,12 @@
     }
 
     /* ============================================================
-       DESKTOP CURSOR — MULTI LAYER
+       CUSTOM CURSOR
     ============================================================ */
     @media (pointer: fine) {
-      body, a, button, input, select, textarea, .card, .player-card, .coach-card { cursor: none; }
-      
+      body, a, button, .card, .player-card, .coach-card { cursor: none; }
+      input, textarea, select { cursor: auto; }
+
       .cursor-dot {
         position: fixed; top: 0; left: 0; width: 6px; height: 6px;
         background: var(--primary-blue); border-radius: 50%;
@@ -94,6 +100,7 @@
         transform: translate(-50%, -50%);
         transition: width 0.2s var(--ease-spring), height 0.2s var(--ease-spring), background 0.3s;
         box-shadow: 0 0 12px rgba(23, 105, 255, 0.9), 0 0 24px rgba(23, 105, 255, 0.4);
+        will-change: transform;
       }
       .cursor-ring {
         position: fixed; top: 0; left: 0; width: 44px; height: 44px;
@@ -101,6 +108,7 @@
         pointer-events: none; z-index: 99998;
         transform: translate(-50%, -50%);
         transition: width 0.35s var(--ease-out-expo), height 0.35s var(--ease-out-expo), border-color 0.3s, background 0.3s;
+        will-change: transform;
       }
       .cursor-ring.hovering {
         width: 80px; height: 80px;
@@ -109,7 +117,7 @@
         box-shadow: 0 0 30px rgba(255, 184, 0, 0.3);
       }
       .cursor-dot.hovering { background: var(--accent-gold); box-shadow: 0 0 20px rgba(255, 184, 0, 0.9); }
-      
+
       .cursor-trail {
         position: fixed; pointer-events: none; z-index: 99997;
         width: 8px; height: 8px; border-radius: 50%;
@@ -122,34 +130,52 @@
         100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
       }
     }
+    @media (pointer: coarse) {
+      .cursor-dot, .cursor-ring, .cursor-trail { display: none !important; }
+    }
 
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: var(--bg-ice); }
     ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--primary-blue), var(--accent-gold)); border-radius: var(--radius-full); }
-    
+
     #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.7; }
-    
-    .scroll-progress { 
-      position: fixed; top: 0; left: 0; width: 0%; height: 4px; 
-      background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan), var(--accent-gold)); 
-      z-index: 10000; transition: width 0.1s linear; 
+
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan), var(--accent-gold));
+      z-index: 10000; transition: width 0.1s linear;
       box-shadow: 0 0 16px rgba(23, 105, 255, 0.7), 0 0 32px rgba(0, 229, 255, 0.4);
     }
 
     /* ============================================================
-       HEADER
+       PAGE-WIPE
     ============================================================ */
-    header { 
-      position: sticky; top: 0; 
-      background: var(--surface-glass); 
-      backdrop-filter: blur(28px) saturate(200%); 
-      -webkit-backdrop-filter: blur(28px) saturate(200%); 
-      box-shadow: 0 1px 0 rgba(216, 230, 255, 0.6), 0 4px 24px rgba(10, 30, 60, 0.04); 
-      z-index: 1000; display: flex; justify-content: space-between; align-items: center; 
-      padding: 0.85rem 6%; transition: all 0.4s var(--ease-smooth); 
-      border-bottom: 1px solid rgba(255, 255, 255, 0.5); 
+    #page-wipe {
+      position: fixed; inset: 0; z-index: 99990;
+      pointer-events: none; opacity: 0;
+      background: linear-gradient(120deg, var(--primary-blue) 0%, var(--accent-cyan) 50%, var(--accent-gold) 100%);
+      transform: translateY(100%);
     }
-    
+    #page-wipe.wipe { animation: pageWipe 0.8s var(--ease-out-expo) forwards; }
+    @keyframes pageWipe {
+      0% { transform: translateY(100%); opacity: 1; }
+      50% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100%); opacity: 1; }
+    }
+
+    /* ============================================================
+       HEADER — glass with gradient border
+    ============================================================ */
+    header {
+      position: sticky; top: 0;
+      background: var(--surface-glass);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      box-shadow: 0 1px 0 rgba(216, 230, 255, 0.6), 0 4px 24px rgba(10, 30, 60, 0.04);
+      z-index: 1000; display: flex; justify-content: space-between; align-items: center;
+      padding: 0.85rem 6%; transition: all 0.4s var(--ease-smooth);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    }
     header::after {
       content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px;
       background: linear-gradient(90deg, transparent, var(--primary-blue), var(--accent-cyan), var(--accent-gold), transparent);
@@ -158,20 +184,19 @@
       box-shadow: 0 0 12px rgba(23, 105, 255, 0.6);
     }
     @keyframes scannerLine { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
     header.scrolled { padding: 0.6rem 6%; box-shadow: 0 1px 0 rgba(216, 230, 255, 0.8), 0 8px 32px rgba(10, 30, 60, 0.08); }
-    
+
     .logo-container { display: flex; align-items: center; gap: 14px; transition: transform 0.3s var(--ease-spring); }
     .logo-container:active { transform: scale(0.96); }
     .logo-container img { height: 48px; width: auto; object-fit: contain; }
-    .logo-badge { 
-      width: 48px; height: 48px; 
-      background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light), var(--accent-cyan)); 
+    .logo-badge {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light), var(--accent-cyan));
       background-size: 200% 200%;
       animation: logoShine 4s ease-in-out infinite;
-      color: #fff; font-weight: 800; border-radius: var(--radius-sm); 
-      display: flex; align-items: center; justify-content: center; font-size: 1.3rem; 
-      box-shadow: var(--shadow-glow-blue); 
+      color: #fff; font-weight: 800; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+      box-shadow: var(--shadow-glow-blue);
     }
     @keyframes logoShine { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
     .logo-text { font-family: 'Space Grotesk', sans-serif; font-size: 1.18rem; font-weight: 700; color: var(--text-navy); letter-spacing: -0.4px; line-height: 1.2; }
@@ -179,46 +204,37 @@
 
     nav { position: relative; }
     nav ul { display: flex; list-style: none; gap: 0.5rem; position: relative; }
-    
     .nav-pill {
       position: absolute; top: 50%; left: 0; transform: translateY(-50%);
-      height: 40px; width: 0; 
+      height: 40px; width: 0;
       background: linear-gradient(135deg, rgba(23, 105, 255, 0.12), rgba(0, 229, 255, 0.08));
-      border-radius: var(--radius-full); 
+      border-radius: var(--radius-full);
       border: 1px solid rgba(23, 105, 255, 0.2);
       box-shadow: 0 4px 16px rgba(23, 105, 255, 0.15), inset 0 0 20px rgba(23, 105, 255, 0.08);
       z-index: 0; pointer-events: none;
-      transition: all 0.4s var(--ease-spring);
+      transition: opacity 0.3s, width 0.4s var(--ease-spring), transform 0.4s var(--ease-spring);
       opacity: 0;
+      list-style: none;
     }
     nav ul:hover .nav-pill { opacity: 1; }
-
-    nav a { 
+    nav a {
       position: relative; z-index: 1;
-      font-weight: 600; color: var(--text-slate); font-size: 0.9rem; 
-      padding: 0.55rem 1.2rem; border-radius: var(--radius-full); 
-      transition: all 0.3s var(--ease-out-expo); display: inline-block; 
+      font-weight: 600; color: var(--text-slate); font-size: 0.9rem;
+      padding: 0.55rem 1.2rem; border-radius: var(--radius-full);
+      transition: all 0.3s var(--ease-out-expo); display: inline-block;
     }
-    
-    nav a:hover, nav a:active { 
-      color: var(--primary-blue); 
-      transform: translateY(-2px); 
+    nav a:hover, nav a:active {
+      color: var(--primary-blue);
+      transform: translateY(-2px);
       text-shadow: 0 2px 10px rgba(23, 105, 255, 0.3);
     }
 
-    .menu-toggle { 
-      display: none; width: 44px; height: 44px; border-radius: var(--radius-sm); 
-      background: var(--bg-ice); align-items: center; justify-content: center; 
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; border-radius: var(--radius-sm);
+      background: var(--bg-ice); align-items: center; justify-content: center;
       flex-direction: column; gap: 5px; transition: all 0.3s var(--ease-smooth);
-      position: relative; overflow: hidden;
     }
-    .menu-toggle::before {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(23, 105, 255, 0.1), transparent);
-      opacity: 0; transition: opacity 0.3s;
-    }
-    .menu-toggle:active::before { opacity: 1; }
-    .menu-toggle span { display: block; width: 20px; height: 2px; background: var(--text-navy); border-radius: 2px; transition: all 0.35s var(--ease-spring); position: relative; }
+    .menu-toggle span { display: block; width: 20px; height: 2px; background: var(--text-navy); border-radius: 2px; transition: all 0.35s var(--ease-spring); }
     .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
     .menu-toggle.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
     .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
@@ -227,7 +243,7 @@
        TICKER
     ============================================================ */
     .ticker-wrap {
-      width: 100%; overflow: hidden; 
+      width: 100%; overflow: hidden;
       background: linear-gradient(90deg, var(--text-navy), #0D2A52, var(--text-navy));
       border-bottom: 1px solid rgba(255,255,255,0.1); position: relative; z-index: 999;
     }
@@ -236,10 +252,10 @@
     }
     .ticker-wrap::before { left: 0; background: linear-gradient(90deg, var(--text-navy), transparent); }
     .ticker-wrap::after { right: 0; background: linear-gradient(270deg, var(--text-navy), transparent); }
-    
     .ticker {
       display: flex; white-space: nowrap; padding: 10px 0;
       animation: ticker 30s linear infinite;
+      width: max-content;
     }
     .ticker:hover { animation-play-state: paused; }
     .ticker-item {
@@ -249,58 +265,78 @@
     .ticker-item i { color: var(--accent-gold); animation: tickerIconPulse 2s ease-in-out infinite; }
     @keyframes tickerIconPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
     .ticker-item span { color: var(--accent-gold-light); font-weight: 700; margin-right: 5px; }
+    .ticker-item .live-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #ff3b30;
+      display: inline-block; margin-right: 2px;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
     @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
     /* ============================================================
-       HERO — CINEMATIC
+       HERO
     ============================================================ */
-    .hero { 
-      position: relative; color: #fff; text-align: center; 
-      padding: 140px 20px 240px; overflow: hidden; min-height: 720px; 
-      display: flex; align-items: center; justify-content: center; z-index: 1; 
+    .hero {
+      position: relative; color: #fff; overflow: hidden;
+      padding: 100px 6% 140px;
+      min-height: 780px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+      z-index: 1;
     }
-    .hero-slides { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
-    .slide { 
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
-      background-size: cover; background-position: center; 
-      opacity: 0; transition: opacity 1.8s var(--ease-smooth); 
-      transform: scale(1); 
+    .hero-slides { position: absolute; inset: 0; z-index: 1; }
+    .slide {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      opacity: 0; transition: opacity 1.8s var(--ease-smooth);
     }
-    .slide.active { opacity: 1; animation: kenBurns 14s linear infinite alternate; }
-    @keyframes kenBurns { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.12) translate(-1.5%, -1.5%); } }
-    
-    .hero-overlay { 
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
-      background: radial-gradient(ellipse at 30% 50%, rgba(23, 105, 255, 0.22) 0%, transparent 60%), 
-                  radial-gradient(ellipse at 70% 80%, rgba(0, 229, 255, 0.12) 0%, transparent 50%),
-                  linear-gradient(160deg, rgba(8, 24, 48, 0.88) 0%, rgba(8, 24, 48, 0.72) 100%); 
-      z-index: 2; 
+    .slide.active { opacity: 1; animation: kenBurns 18s linear infinite alternate; }
+    @keyframes kenBurns { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.14) translate(-1.5%, -1.5%); } }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 25% 40%, rgba(23, 105, 255, 0.30) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 70%, rgba(255, 61, 139, 0.18) 0%, transparent 50%),
+        linear-gradient(155deg, rgba(5, 15, 32, 0.92) 0%, rgba(8, 24, 48, 0.78) 60%, rgba(8, 24, 48, 0.9) 100%);
+      z-index: 2;
     }
-    
-    .hero-orbs { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-    .hero-orb {
-      position: absolute; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 184, 0, 0.4), transparent 70%);
-      filter: blur(40px); opacity: 0.5;
-      animation: orbFloat 12s ease-in-out infinite;
+
+    .hero-mesh {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
+      opacity: 0.55;
     }
-    .hero-orb:nth-child(1) { width: 300px; height: 300px; top: 10%; left: 5%; animation-delay: 0s; }
-    .hero-orb:nth-child(2) { width: 200px; height: 200px; top: 60%; right: 8%; background: radial-gradient(circle, rgba(0, 229, 255, 0.4), transparent 70%); animation-delay: -3s; }
-    .hero-orb:nth-child(3) { width: 250px; height: 250px; bottom: 15%; left: 15%; background: radial-gradient(circle, rgba(23, 105, 255, 0.5), transparent 70%); animation-delay: -6s; }
-    @keyframes orbFloat {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      33% { transform: translate(40px, -30px) scale(1.15); }
-      66% { transform: translate(-30px, 40px) scale(0.9); }
+    .hero-mesh::before, .hero-mesh::after {
+      content: ''; position: absolute;
+      width: 60vw; height: 60vw; max-width: 700px; max-height: 700px;
+      border-radius: 50%;
+      filter: blur(60px);
+      animation: meshFloat 18s ease-in-out infinite alternate;
     }
-    
-    .hero-content { position: relative; z-index: 3; max-width: 860px; will-change: transform, opacity; }
-    
-    .hero-badge { 
-      display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; 
-      background: rgba(255, 255, 255, 0.10); backdrop-filter: blur(16px); 
-      border: 1px solid rgba(255, 255, 255, 0.25); border-radius: var(--radius-full); 
-      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; 
-      margin-bottom: 24px; 
+    .hero-mesh::before {
+      background: radial-gradient(circle, rgba(23, 105, 255, 0.55), transparent 65%);
+      top: -20%; left: -15%;
+    }
+    .hero-mesh::after {
+      background: radial-gradient(circle, rgba(255, 61, 139, 0.45), transparent 65%);
+      bottom: -25%; right: -15%;
+      animation-delay: -6s;
+    }
+    @keyframes meshFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, -30px) scale(1.12); }
+      100% { transform: translate(-30px, 40px) scale(0.94); }
+    }
+
+    .hero-left { position: relative; z-index: 4; max-width: 620px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px;
+      background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.20); border-radius: var(--radius-full);
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase;
+      margin-bottom: 24px;
       animation: heroFadeUp 1.2s var(--ease-out-expo) 0.15s both;
       position: relative; overflow: hidden;
     }
@@ -308,56 +344,64 @@
       content: ''; position: absolute; inset: 0;
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
       transform: translateX(-100%);
-      animation: badgeShimmer 3s ease-in-out infinite;
+      animation: badgeShimmer 3.4s ease-in-out infinite;
     }
     @keyframes badgeShimmer { 0%, 100% { transform: translateX(-100%); } 50% { transform: translateX(100%); } }
     .hero-badge i { color: var(--accent-gold); animation: trophyBounce 2s ease-in-out infinite; }
-    @keyframes trophyBounce { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(-3px); } 75% { transform: translateY(-1px); } }
-    
-    .hero h1 { 
-      font-family: 'Space Grotesk', sans-serif; 
-      font-size: clamp(2.5rem, 5.5vw, 4rem); 
-      margin-bottom: 22px; color: #fff; line-height: 1.1; 
-      font-weight: 700; letter-spacing: -2px; 
-      text-shadow: 0 4px 40px rgba(0,0,0,0.4); 
-      animation: heroFadeUp 1.2s var(--ease-out-expo) 0.3s both; 
+    @keyframes trophyBounce { 0%, 25% { transform: translateY(0); } 25%, 50% { transform: translateY(-3px); } 75% { transform: translateY(-1px); } 100% { transform: translateY(0); } }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 6.8vw, 5.4rem);
+      line-height: 0.95;
+      margin-bottom: 22px;
+      color: #fff;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-shadow: 0 4px 40px rgba(0,0,0,0.45);
+      animation: heroFadeUp 1.2s var(--ease-out-expo) 0.3s both;
     }
-    
-    .hero h1 .highlight { 
-      background: linear-gradient(90deg, var(--accent-gold), #fff, var(--accent-gold-light), var(--accent-gold)); 
-      background-size: 200% auto;
-      -webkit-background-clip: text; 
-      -webkit-text-fill-color: transparent; 
+    .hero h1 .line-1 { display: block; color: #fff; }
+    .hero h1 .line-2 {
+      display: block;
+      background: linear-gradient(90deg, var(--accent-gold), #fff, var(--accent-gold-light), var(--accent-pink), var(--accent-gold));
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       background-clip: text;
-      animation: goldShine 4s linear infinite;
-      display: inline-block;
+      animation: goldShine 6s linear infinite;
     }
-    @keyframes goldShine { to { background-position: 200% center; } }
+    @keyframes goldShine { to { background-position: 300% center; } }
 
-    .hero p { 
-      font-size: clamp(1rem, 1.7vw, 1.18rem); margin-bottom: 40px; 
-      color: rgba(255,255,255,0.82); max-width: 680px; margin-left: auto; margin-right: auto; 
-      font-weight: 400; line-height: 1.8; 
-      animation: heroFadeUp 1.2s var(--ease-out-expo) 0.45s both; 
-    }
-    
-    @keyframes heroFadeUp { 
-      0% { opacity: 0; transform: translateY(50px) scale(0.96); } 
-      100% { opacity: 1; transform: translateY(0) scale(1); } 
+    .hero p {
+      font-size: clamp(1rem, 1.5vw, 1.12rem);
+      margin-bottom: 36px;
+      color: rgba(255,255,255,0.82);
+      max-width: 560px;
+      font-weight: 400; line-height: 1.8;
+      animation: heroFadeUp 1.2s var(--ease-out-expo) 0.45s both;
     }
 
-    .hero-cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: heroFadeUp 1.2s var(--ease-out-expo) 0.6s both; }
-    .btn-gold, .btn-outline-light { 
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px; 
-      padding: 17px 40px; font-weight: 700; border-radius: var(--radius-full); 
-      font-size: 0.98rem; 
-      transition: transform 0.2s var(--ease-out-expo), box-shadow 0.3s; 
+    @keyframes heroFadeUp {
+      0% { opacity: 0; transform: translateY(40px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hero-cta-group {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      animation: heroFadeUp 1.2s var(--ease-out-expo) 0.6s both;
+    }
+    .btn-gold, .btn-outline-light {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 16px 34px; font-weight: 700; border-radius: var(--radius-full);
+      font-size: 0.95rem;
+      transition: transform 0.2s var(--ease-out-expo), box-shadow 0.3s;
       will-change: transform; position: relative; overflow: hidden;
       -webkit-tap-highlight-color: transparent;
     }
-    .btn-gold { 
-      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light)); 
-      color: var(--text-navy); box-shadow: var(--shadow-glow-gold); 
+    .btn-gold {
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+      color: var(--text-navy); box-shadow: var(--shadow-glow-gold);
     }
     .btn-gold::before {
       content: ''; position: absolute; inset: 0;
@@ -366,93 +410,228 @@
     }
     .btn-gold:hover::before { opacity: 1; }
     .btn-gold:hover { box-shadow: 0 14px 40px rgba(255, 184, 0, 0.6); }
-    .btn-outline-light { 
-      background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); 
-      border: 1.5px solid rgba(255, 255, 255, 0.30); color: #fff; 
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.30); color: #fff;
     }
     .btn-outline-light:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.5); }
-    
     .btn-gold span, .btn-outline-light span { position: relative; z-index: 2; }
     .btn-gold i, .btn-outline-light i { position: relative; z-index: 2; transition: transform 0.3s; }
     .btn-gold:hover i { transform: translateX(4px); }
 
-    .hero-stats { 
-      position: absolute; bottom: 0; left: 0; right: 0; z-index: 4; 
-      display: flex; justify-content: center; gap: 0; 
-      background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(20px); 
-      border-top: 1px solid rgba(255, 255, 255, 0.12); 
-      padding: 22px 20px; 
-      animation: heroFadeUp 1.4s var(--ease-out-expo) 0.8s both; 
-      flex-wrap: wrap; 
+    .hero-stat-chips {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      margin-top: 42px;
+      animation: heroFadeUp 1.2s var(--ease-out-expo) 0.75s both;
     }
-    .hero-stat { padding: 0 32px; text-align: center; border-right: 1px solid rgba(255, 255, 255, 0.12); }
-    .hero-stat:last-child { border-right: none; }
-    .hero-stat-val { 
-      font-family: 'Space Grotesk', sans-serif; 
-      font-size: 1.6rem; font-weight: 700; 
+    .hero-stat-chip {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+      padding: 14px 18px;
+      min-width: 100px;
+      position: relative;
+      transition: transform 0.35s var(--ease-spring), border-color 0.3s, background 0.3s;
+      transform-style: preserve-3d;
+    }
+    .hero-stat-chip:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 184, 0, 0.5);
+      background: rgba(255,255,255,0.10);
+    }
+    .hero-stat-val {
+      font-family: 'Bebas Neue', 'Space Grotesk', sans-serif;
+      font-size: 1.9rem; line-height: 1;
       background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
+      letter-spacing: 1px;
     }
-    .hero-stat-lbl { font-size: 0.7rem; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
-    
-    .slider-dots { position: absolute; bottom: 130px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 5; }
-    .dot { 
-      width: 10px; height: 10px; border-radius: 50%; 
-      background: rgba(255,255,255,0.35); cursor: pointer; 
-      transition: all 0.4s var(--ease-smooth); 
-      border: 1.5px solid rgba(255,255,255,0.15); 
+    .hero-stat-lbl { font-size: 0.68rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-top: 4px; }
+
+    .hero-right {
+      position: relative; z-index: 4;
+      display: flex; justify-content: center; align-items: center;
+      animation: heroFadeUp 1.4s var(--ease-out-expo) 0.5s both;
+    }
+    .player-spotlight {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 32px;
+      overflow: hidden;
+      background: linear-gradient(165deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(20px);
+      box-shadow:
+        0 40px 80px -30px rgba(0,0,0,0.9),
+        0 0 0 1px rgba(255,255,255,0.05),
+        0 0 80px rgba(23,105,255,0.25);
+      transform: perspective(1200px) rotateY(-6deg) rotateX(3deg);
+      transition: transform 0.6s var(--ease-out-expo);
+      animation: spotlightFloat 6s ease-in-out infinite;
+    }
+    @keyframes spotlightFloat {
+      0%, 100% { transform: perspective(1200px) rotateY(-6deg) rotateX(3deg) translateY(0); }
+      50% { transform: perspective(1200px) rotateY(-6deg) rotateX(3deg) translateY(-10px); }
+    }
+    .player-spotlight:hover {
+      transform: perspective(1200px) rotateY(0deg) rotateX(0deg) translateY(-6px);
+      animation-play-state: paused;
+    }
+
+    .spotlight-img-wrap { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+    .spotlight-img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center;
+      transform: scale(1.02);
+      transition: transform 1.2s var(--ease-smooth);
+    }
+    .player-spotlight:hover .spotlight-img { transform: scale(1.10); }
+    .spotlight-grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(8, 16, 32, 0.85) 95%);
+      pointer-events: none;
+    }
+    .spotlight-badge {
+      position: absolute; top: 18px; left: 18px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+      color: var(--text-navy);
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 1.2px;
+      padding: 6px 12px; border-radius: var(--radius-full);
+      text-transform: uppercase;
+      box-shadow: 0 4px 16px rgba(255,184,0,0.45);
+      z-index: 3;
+    }
+    .spotlight-badge .dot-live {
+      width: 6px; height: 6px; border-radius: 50%; background: #0A1E3C;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    .spotlight-info {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 22px 22px 20px;
+      z-index: 3;
+    }
+    .spotlight-name {
+      font-family: 'Bebas Neue', 'Space Grotesk', sans-serif;
+      font-size: 1.9rem; line-height: 1; letter-spacing: 1.4px;
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+    }
+    .spotlight-role {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1.4px;
+      text-transform: uppercase; color: var(--accent-gold-light);
+      margin-top: 4px;
+    }
+    .spotlight-stats {
+      display: flex; gap: 8px; margin-top: 14px;
+    }
+    .spotlight-stat {
+      flex: 1;
+      background: rgba(255,255,255,0.10);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .spotlight-stat-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.02rem; color: #fff; line-height: 1.1;
+    }
+    .spotlight-stat-lbl {
+      font-size: 0.58rem; font-weight: 700; letter-spacing: 0.8px;
+      color: rgba(255,255,255,0.65); text-transform: uppercase; margin-top: 2px;
+    }
+
+    .spotlight-glow {
+      position: absolute; inset: -30px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent, rgba(255,184,0,0.4), transparent 30%, rgba(23,105,255,0.4), transparent 60%, rgba(255,61,139,0.4), transparent 90%);
+      filter: blur(40px);
+      z-index: -1;
+      opacity: 0.65;
+      animation: glowRotate 14s linear infinite;
+    }
+    @keyframes glowRotate { to { transform: rotate(360deg); } }
+
+    .slider-dots {
+      position: absolute; left: 6%; bottom: 34px;
+      display: flex; gap: 10px; z-index: 5;
+    }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(255,255,255,0.35); cursor: pointer;
+      transition: all 0.4s var(--ease-smooth);
+      border: 1.5px solid rgba(255,255,255,0.15);
       -webkit-tap-highlight-color: transparent;
     }
-    .dot.active { 
-      background: var(--accent-gold); width: 32px; border-radius: 10px; 
-      border-color: var(--accent-gold); 
-      box-shadow: 0 0 12px rgba(255, 184, 0, 0.5); 
+    .dot.active {
+      background: var(--accent-gold); width: 32px; border-radius: 10px;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 12px rgba(255, 184, 0, 0.5);
     }
 
     /* ============================================================
        SECTION COMMON
     ============================================================ */
     section { padding: 90px 6%; max-width: 1280px; margin: 0 auto; position: relative; z-index: 1; }
-    .section-label { 
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; 
-      background: linear-gradient(135deg, rgba(23, 105, 255, 0.08), rgba(0, 229, 255, 0.04)); 
-      border: 1px solid var(--border-color); border-radius: var(--radius-full); 
-      font-size: 0.72rem; font-weight: 700; color: var(--primary-blue); 
-      text-transform: uppercase; letter-spacing: 1.2px; 
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px;
+      background: linear-gradient(135deg, rgba(23, 105, 255, 0.08), rgba(0, 229, 255, 0.04));
+      border: 1px solid var(--border-color); border-radius: var(--radius-full);
+      font-size: 0.72rem; font-weight: 700; color: var(--primary-blue);
+      text-transform: uppercase; letter-spacing: 1.2px;
       margin: 0 auto 18px;
     }
-    .section-title { 
-      text-align: center; font-family: 'Space Grotesk', sans-serif; 
-      font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin-bottom: 12px; 
-      color: var(--text-navy); font-weight: 700; letter-spacing: -1px; line-height: 1.2; 
+    #about .section-label,
+    #coaches .section-label,
+    #global-players .section-label,
+    #top-players .section-label,
+    #junior-players .section-label,
+    #gallery .section-label,
+    #admission .section-label {
+      display: flex;
+      width: fit-content;
     }
-    .section-subtitle { 
-      text-align: center; font-size: 1rem; color: var(--text-muted); 
-      margin-bottom: 56px; max-width: 620px; 
-      margin-left: auto; margin-right: auto; 
+    .section-title {
+      text-align: center; font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin-bottom: 12px;
+      color: var(--text-navy); font-weight: 700; letter-spacing: -1px; line-height: 1.2;
+      position: relative; padding-bottom: 6px;
     }
-    .grid-3 { 
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-      gap: 28px; perspective: 1000px; 
+    .section-title::after {
+      content: ''; display: block; width: 0; height: 3px; margin: 14px auto 0;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-gold));
+      border-radius: 2px;
+      transition: width 1.2s var(--ease-out-expo) 0.3s;
+    }
+    .section-title.visible::after { width: 60px; }
+    .section-subtitle {
+      text-align: center; font-size: 1rem; color: var(--text-muted);
+      margin-bottom: 56px; max-width: 620px;
+      margin-left: auto; margin-right: auto;
+    }
+    .grid-3 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px; perspective: 1000px;
     }
 
     /* ============================================================
-       3D CARDS — WITH MOBILE GYRO
+       3D CARDS
     ============================================================ */
-    .card, .coach-card, .player-card { 
-      background: #fff; border-radius: var(--radius-lg); 
-      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); 
-      position: relative; transform-style: preserve-3d; 
-      will-change: transform; 
-      transition: transform 0.15s ease-out, box-shadow 0.3s ease, border-color 0.3s; 
-      overflow: hidden; 
+    .card, .coach-card, .player-card {
+      background: #fff; border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+      position: relative; transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.15s ease-out, box-shadow 0.3s ease, border-color 0.3s;
+      overflow: hidden;
       -webkit-tap-highlight-color: transparent;
     }
-    .card:active, .coach-card:active, .player-card:active {
-      transform: scale(0.98) !important;
-    }
-    
+    .card:active, .coach-card:active, .player-card:active { transform: scale(0.98) !important; }
     .card::after, .coach-card::after, .player-card::after {
       content: ''; position: absolute; inset: 0; border-radius: inherit;
       background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 60%);
@@ -460,41 +639,31 @@
       mix-blend-mode: overlay;
     }
     .card:hover::after, .coach-card:hover::after, .player-card:hover::after { opacity: 1; }
-
     .card::before, .coach-card::before, .player-card::before {
       content: ''; position: absolute; top: 0; left: -150%; width: 50%; height: 100%;
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
       transform: skewX(-20deg); transition: left 0.8s; z-index: 5; pointer-events: none;
     }
     .card:hover::before, .coach-card:hover::before, .player-card:hover::before { left: 150%; }
-
     .card { padding: 36px 32px; }
-    .card h3 { 
-      margin-bottom: 10px; color: var(--text-navy); font-size: 1.18rem; 
-      font-weight: 700; transform: translateZ(20px); 
-      position: relative; z-index: 6; 
+    .card h3 { margin-bottom: 10px; color: var(--text-navy); font-size: 1.18rem; font-weight: 700; transform: translateZ(20px); position: relative; z-index: 6; }
+    .card p { color: var(--text-slate); font-size: 0.93rem; line-height: 1.75; transform: translateZ(10px); position: relative; z-index: 6; }
+    .card-icon {
+      width: 52px; height: 52px; border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(23, 105, 255, 0.10), rgba(0, 229, 255, 0.04));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: var(--primary-blue); margin-bottom: 20px;
+      transform: translateZ(30px); transition: background 0.3s;
+      position: relative; z-index: 6;
     }
-    .card p { 
-      color: var(--text-slate); font-size: 0.93rem; line-height: 1.75; 
-      transform: translateZ(10px); position: relative; z-index: 6; 
-    }
-    
-    .card-icon { 
-      width: 52px; height: 52px; border-radius: var(--radius-md); 
-      background: linear-gradient(135deg, rgba(23, 105, 255, 0.10), rgba(0, 229, 255, 0.04)); 
-      display: flex; align-items: center; justify-content: center; 
-      font-size: 1.3rem; color: var(--primary-blue); margin-bottom: 20px; 
-      transform: translateZ(30px); transition: background 0.3s; 
-      position: relative; z-index: 6; 
-    }
-    .card:hover .card-icon { 
-      background: linear-gradient(135deg, rgba(23, 105, 255, 0.18), rgba(0, 229, 255, 0.08)); 
+    .card:hover .card-icon {
+      background: linear-gradient(135deg, rgba(23, 105, 255, 0.18), rgba(0, 229, 255, 0.08));
       box-shadow: 0 8px 24px rgba(23, 105, 255, 0.15);
     }
     .card-icon svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .card-icon svg path, .card-icon svg circle, .card-icon svg rect { 
-      stroke-dasharray: 100; stroke-dashoffset: 100; 
-      transition: stroke-dashoffset 1.5s var(--ease-out-expo); 
+    .card-icon svg path, .card-icon svg circle, .card-icon svg rect {
+      stroke-dasharray: 100; stroke-dashoffset: 100;
+      transition: stroke-dashoffset 1.5s var(--ease-out-expo);
     }
     .visible .card-icon svg path, .visible .card-icon svg circle, .visible .card-icon svg rect { stroke-dashoffset: 0; }
 
@@ -508,164 +677,229 @@
     .coach-desc { font-size: 0.9rem; color: var(--text-muted); }
 
     .player-card { overflow: hidden; }
-    .player-badge { 
-      position: absolute; top: 14px; right: 14px; 
-      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light)); 
-      color: var(--text-navy); font-weight: 800; font-size: 0.68rem; 
-      padding: 5px 12px; border-radius: var(--radius-full); text-transform: uppercase; 
-      z-index: 20; transform: translateZ(30px); 
-      box-shadow: 0 4px 12px rgba(255,184,0,0.3); 
-      transition: transform 0.3s; 
+    .player-badge {
+      position: absolute; top: 14px; right: 14px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+      color: var(--text-navy); font-weight: 800; font-size: 0.68rem;
+      padding: 5px 12px; border-radius: var(--radius-full); text-transform: uppercase;
+      z-index: 20; transform: translateZ(30px);
+      box-shadow: 0 4px 12px rgba(255,184,0,0.3);
+      transition: transform 0.3s;
     }
     .player-card:hover .player-badge { transform: translateZ(30px) scale(1.08); }
     .player-img { width: 100%; height: 270px; object-fit: cover; transition: transform 0.6s; transform: translateZ(5px); }
     .player-card:hover .player-img, .player-card:active .player-img { transform: scale(1.08) translateZ(5px); }
-    .player-info { 
-      padding: 24px 22px; background: var(--bg-ice); 
-      transform: translateZ(20px); transition: transform 0.3s; 
-      position: relative; z-index: 6; 
+    .player-info {
+      padding: 24px 22px; background: var(--bg-ice);
+      transform: translateZ(20px); transition: transform 0.3s;
+      position: relative; z-index: 6;
     }
     .player-card:hover .player-info { transform: translateZ(25px); }
     .player-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.12rem; font-weight: 700; color: var(--text-navy); }
     .player-category { font-size: 0.8rem; color: var(--primary-blue); font-weight: 700; margin-bottom: 16px; }
-    
-    .player-stats { 
-      display: flex; justify-content: space-between; 
+    .player-stats {
+      display: flex; justify-content: space-between;
       background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px);
-      padding: 12px 10px; border-radius: var(--radius-sm); 
-      border: 1px solid rgba(216, 230, 255, 0.8); gap: 4px; 
-      transform: translateZ(25px); 
-      box-shadow: 0 4px 15px rgba(0,0,0,0.03); 
+      padding: 12px 10px; border-radius: var(--radius-sm);
+      border: 1px solid rgba(216, 230, 255, 0.8); gap: 4px;
+      transform: translateZ(25px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+      position: relative; overflow: hidden;
     }
-    .stat-box { text-align: center; flex: 1; }
+    .stat-box { text-align: center; flex: 1; position: relative; }
     .stat-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.08rem; font-weight: 700; color: var(--text-navy); }
     .stat-lbl { font-size: 0.65rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+    .stat-fill-bar {
+      height: 3px; margin-top: 6px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan));
+      width: 0;
+      transition: width 1s var(--ease-out-expo) 0.15s;
+    }
+    .player-card:hover .stat-fill-bar,
+    .player-card:active .stat-fill-bar { width: var(--pct, 60%); }
 
     /* ============================================================
        GALLERY & LIVE
     ============================================================ */
-    .gallery-tabs { 
-      display: flex; justify-content: center; gap: 8px; 
-      margin-bottom: 48px; flex-wrap: wrap; 
-      padding: 6px; background: var(--bg-ice); 
-      border-radius: var(--radius-full); 
-      max-width: fit-content; margin-left: auto; margin-right: auto; 
-      border: 1px solid var(--border-light); 
+    .gallery-tabs {
+      display: flex; justify-content: center; gap: 8px;
+      margin-bottom: 48px; flex-wrap: wrap;
+      padding: 6px; background: var(--bg-ice);
+      border-radius: var(--radius-full);
+      max-width: fit-content; margin-left: auto; margin-right: auto;
+      border: 1px solid var(--border-light);
+      position: relative;
+      box-shadow: inset 0 1px 3px rgba(10,30,60,0.05), 0 8px 24px -8px rgba(23,105,255,0.15);
     }
-    .tab-btn { 
-      padding: 11px 26px; background: transparent; color: var(--text-muted); 
-      font-weight: 600; border-radius: var(--radius-full); cursor: pointer; 
-      transition: all 0.35s var(--ease-spring); font-size: 0.88rem; 
-      position: relative; z-index: 1; 
+    .gallery-tabs::before {
+      content: '';
+      position: absolute; inset: -1px;
+      border-radius: var(--radius-full);
+      padding: 1px;
+      background: linear-gradient(90deg, transparent, rgba(23,105,255,0.3), transparent);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+              mask-composite: exclude;
+      pointer-events: none;
+    }
+    .tab-btn {
+      padding: 11px 26px; background: transparent; color: var(--text-muted);
+      font-weight: 600; border-radius: var(--radius-full); cursor: pointer;
+      transition: all 0.4s var(--ease-spring); font-size: 0.88rem;
+      position: relative; z-index: 1;
       -webkit-tap-highlight-color: transparent;
+      overflow: hidden;
     }
-    .tab-btn.active { 
-      background: #fff; color: var(--primary-blue); 
-      box-shadow: var(--shadow-sm); 
+    .tab-btn::before {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.35s, transform 0.5s var(--ease-spring);
+      z-index: -1;
+    }
+    .tab-btn.active {
+      background: #fff; color: var(--primary-blue);
+      box-shadow: var(--shadow-sm);
+      transform: scale(1.02);
     }
     .tab-btn:hover:not(.active), .tab-btn:active:not(.active) { color: var(--primary-blue); transform: scale(1.03); }
-    .tab-btn.active { transform: scale(1.02); }
-    
+
     .tab-content { display: none; }
-    .tab-content.active { 
-      display: grid; 
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); 
-      gap: 28px; 
-      animation: fadeInUp 0.6s var(--ease-out-expo); 
+    .tab-content.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 28px;
+      perspective: 1400px;
     }
-    @keyframes fadeInUp { 
-      from { opacity: 0; transform: translateY(30px) scale(0.96); } 
-      to { opacity: 1; transform: translateY(0) scale(1); } 
+    .tab-content.active > * {
+      min-width: 0;
+      animation: cardFlipIn 0.7s var(--ease-out-expo) both;
+    }
+    .tab-content.active > *:nth-child(1) { animation-delay: 0.05s; }
+    .tab-content.active > *:nth-child(2) { animation-delay: 0.13s; }
+    .tab-content.active > *:nth-child(3) { animation-delay: 0.21s; }
+    .tab-content.active > *:nth-child(4) { animation-delay: 0.29s; }
+    .tab-content.active > *:nth-child(5) { animation-delay: 0.37s; }
+    .tab-content.active > *:nth-child(6) { animation-delay: 0.45s; }
+
+    @keyframes cardFlipIn {
+      0% {
+        opacity: 0;
+        transform: perspective(1400px) rotateX(-12deg) translateY(30px) scale(0.94);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1400px) rotateX(0) translateY(0) scale(1);
+        filter: blur(0);
+      }
     }
 
-    .media-card { 
-      background: #fff; border-radius: var(--radius-md); 
-      overflow: hidden; border: 1px solid var(--border-light); 
-      box-shadow: var(--shadow-sm); 
-      transition: all 0.35s var(--ease-smooth); 
+    .media-card {
+      background: #fff; border-radius: var(--radius-md);
+      overflow: hidden; border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.4s var(--ease-smooth);
       -webkit-tap-highlight-color: transparent;
+      min-width: 0;
+      position: relative;
     }
-    .media-card:hover, .media-card:active { 
-      transform: translateY(-6px); 
-      box-shadow: var(--shadow-lg); 
-      border-color: var(--border-color); 
+    .media-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, transparent 40%, rgba(23,105,255,0.35) 50%, rgba(255,184,0,0.35) 60%, transparent 70%);
+      background-size: 200% 200%;
+      background-position: 0% 0%;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+              mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s, background-position 0.8s;
+      pointer-events: none;
     }
-    .media-card img { 
-      width: 100%; height: 230px; object-fit: cover; display: block; 
-      transition: transform 0.6s var(--ease-smooth); 
+    .media-card:hover::after {
+      opacity: 1;
+      background-position: 100% 100%;
     }
+    .media-card:hover, .media-card:active {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-color);
+    }
+    .media-card img { width: 100%; height: 230px; object-fit: cover; display: block; transition: transform 0.7s var(--ease-smooth); }
     .media-card:hover img, .media-card:active img { transform: scale(1.08); }
     .media-card-body { padding: 22px 20px; }
     .media-card-body h4 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text-navy); font-weight: 700; }
     .media-card-body p { font-size: 0.87rem; color: var(--text-muted); }
-    
-    .live-badge { 
-      display: inline-flex; align-items: center; gap: 8px; 
-      background: linear-gradient(135deg, var(--error-red), #FF5A6E); 
-      color: #fff; padding: 5px 14px; border-radius: var(--radius-full); 
-      font-size: 0.72rem; font-weight: 700; margin-bottom: 16px; 
-      text-transform: uppercase; 
-      box-shadow: 0 4px 16px rgba(220, 53, 69, 0.35); 
+
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--error-red), #FF5A6E);
+      color: #fff; padding: 5px 14px; border-radius: var(--radius-full);
+      font-size: 0.72rem; font-weight: 700; margin-bottom: 16px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 16px rgba(220, 53, 69, 0.35);
     }
     .pulse { width: 7px; height: 7px; background: #fff; border-radius: 50%; animation: pulse 1.2s ease-in-out infinite; }
-    @keyframes pulse { 
-      0% { opacity: 1; transform: scale(1); } 
-      50% { opacity: 0.4; transform: scale(1.4); } 
-      100% { opacity: 1; transform: scale(1); } 
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.4); }
+      100% { opacity: 1; transform: scale(1); }
     }
 
     /* ============================================================
        FORM
     ============================================================ */
-    .form-container { 
-      max-width: 700px; margin: 0 auto; 
-      background: #fff; padding: 52px 48px; 
-      border-radius: var(--radius-xl); 
-      border: 1px solid var(--border-light); 
-      box-shadow: var(--shadow-md); 
-      position: relative; overflow: hidden; 
+    .form-container {
+      max-width: 700px; margin: 0 auto;
+      background: #fff; padding: 52px 48px;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-md);
+      position: relative; overflow: hidden;
     }
-    .form-container::before { 
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; 
-      background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan), var(--accent-gold), var(--primary-blue)); 
-      background-size: 200% 100%; 
-      animation: gradientShift 4s linear infinite; 
+    .form-container::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan), var(--accent-gold), var(--primary-blue));
+      background-size: 200% 100%;
+      animation: gradientShift 4s linear infinite;
     }
     @keyframes gradientShift { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
-    
+
     .form-group { margin-bottom: 24px; position: relative; }
-    .form-group label { 
-      display: block; margin-bottom: 8px; font-weight: 600; 
-      font-size: 0.88rem; color: var(--text-navy); 
-      transition: color 0.3s;
-    }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.88rem; color: var(--text-navy); }
     .form-group label .required { color: var(--error-red); }
-    .form-group input, .form-group select, .form-group textarea { 
-      width: 100%; padding: 15px 18px; 
-      border: 1.5px solid var(--border-color); 
-      border-radius: var(--radius-sm); font-size: 0.96rem; 
-      background: var(--bg-mist); color: var(--text-navy); 
-      outline: none; transition: all 0.3s var(--ease-smooth); 
-      font-family: inherit; 
-      -webkit-tap-highlight-color: transparent;
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 15px 18px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm); font-size: 0.96rem;
+      background: var(--bg-mist); color: var(--text-navy);
+      outline: none; transition: all 0.3s var(--ease-smooth);
+      font-family: inherit;
+      caret-color: var(--primary-blue);
     }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { 
-      border-color: var(--primary-blue); background: #fff; 
-      box-shadow: 0 0 0 4px rgba(23, 105, 255, 0.10), 0 0 20px rgba(23, 105, 255, 0.1); 
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--primary-blue); background: #fff;
+      box-shadow: 0 0 0 4px rgba(23, 105, 255, 0.10), 0 0 20px rgba(23, 105, 255, 0.1);
       transform: translateY(-1px);
     }
     .form-group textarea { resize: vertical; min-height: 100px; }
-    
-    .btn-submit { 
-      width: 100%; padding: 17px; 
-      background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light)); 
-      color: #fff; font-weight: 700; border-radius: var(--radius-sm); 
-      cursor: pointer; font-size: 0.98rem; 
-      transition: all 0.35s var(--ease-smooth); 
-      box-shadow: 0 6px 24px rgba(23, 105, 255, 0.30); 
-      display: flex; align-items: center; justify-content: center; gap: 10px; 
-      position: relative; overflow: hidden; 
-      -webkit-tap-highlight-color: transparent;
+    .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+
+    .btn-submit {
+      width: 100%; padding: 17px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+      color: #fff; font-weight: 700; border-radius: var(--radius-sm);
+      cursor: pointer; font-size: 0.98rem;
+      transition: all 0.35s var(--ease-smooth);
+      box-shadow: 0 6px 24px rgba(23, 105, 255, 0.30);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      position: relative; overflow: hidden;
     }
     .btn-submit::before {
       content: ''; position: absolute; inset: 0;
@@ -674,242 +908,220 @@
       animation: btnShimmer 3s ease-in-out infinite;
     }
     @keyframes btnShimmer { 0%, 100% { transform: translateX(-100%); } 50% { transform: translateX(100%); } }
-    .btn-submit:hover, .btn-submit:active { 
-      background: linear-gradient(135deg, var(--primary-blue-dark), var(--primary-blue)); 
-      transform: translateY(-2px); 
-      box-shadow: 0 12px 36px rgba(23, 105, 255, 0.45); 
+    .btn-submit:hover, .btn-submit:active {
+      background: linear-gradient(135deg, var(--primary-blue-dark), var(--primary-blue));
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(23, 105, 255, 0.45);
     }
     .btn-submit:active { transform: translateY(0) scale(0.98); }
     .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
-    
-    .form-status { 
-      margin-top: 20px; text-align: center; font-weight: 600; 
-      padding: 16px; border-radius: var(--radius-sm); 
-      display: none; font-size: 0.92rem; 
-      animation: fadeInUp 0.4s var(--ease-out-expo); 
+
+    .form-status {
+      margin-top: 20px; text-align: center; font-weight: 600;
+      padding: 16px; border-radius: var(--radius-sm);
+      display: none; font-size: 0.92rem;
     }
-    .form-status.success { 
-      background: linear-gradient(135deg, #E6F9EE, #D4EDDA); 
-      color: #0F6B3A; display: block; border: 1px solid #B7E4CC; 
-    }
-    .form-status.error { 
-      background: linear-gradient(135deg, #FEF0F1, #F8D7DA); 
-      color: #B02A37; display: block; border: 1px solid #F5C2C7; 
-    }
+    .form-status.success { background: linear-gradient(135deg, #E6F9EE, #D4EDDA); color: #0F6B3A; display: block; border: 1px solid #B7E4CC; }
+    .form-status.error { background: linear-gradient(135deg, #FEF0F1, #F8D7DA); color: #B02A37; display: block; border: 1px solid #F5C2C7; }
 
     /* ============================================================
        FOOTER
     ============================================================ */
-    footer { 
-      background: linear-gradient(180deg, var(--text-navy) 0%, #061326 100%); 
-      color: #fff; padding: 70px 6% 28px; margin-top: 90px; 
-      position: relative; z-index: 1; overflow: hidden; 
+    footer {
+      background: linear-gradient(180deg, var(--text-navy) 0%, #061326 100%);
+      color: #fff; padding: 70px 6% 28px; margin-top: 90px;
+      position: relative; z-index: 1; overflow: hidden;
     }
-    footer::before { 
-      content: ''; position: absolute; top: -50%; left: -10%; 
-      width: 500px; height: 500px; 
-      background: radial-gradient(circle, rgba(23, 105, 255, 0.15) 0%, transparent 70%); 
-      pointer-events: none; 
+    footer::before {
+      content: ''; position: absolute; top: -50%; left: -10%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(23, 105, 255, 0.15) 0%, transparent 70%);
+      pointer-events: none;
     }
     .footer-wrapper { max-width: 1280px; margin: 0 auto; position: relative; }
-    .footer-grid { 
-      display: grid; 
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
-      gap: 44px; margin-bottom: 48px; 
-    }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 44px; margin-bottom: 48px; }
     .footer-grid h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; margin-bottom: 18px; color: var(--accent-gold); font-weight: 700; }
     .footer-grid p, .footer-grid a { color: #A0B8E0; font-size: 0.9rem; line-height: 1.9; }
     .footer-grid a:hover { color: #fff; }
-    
     .footer-socials { display: flex; gap: 12px; margin-top: 14px; }
-    .footer-social-btn { 
-      width: 40px; height: 40px; border-radius: var(--radius-sm); 
-      background: rgba(255, 255, 255, 0.06); 
-      border: 1px solid rgba(255, 255, 255, 0.10); 
-      display: flex; align-items: center; justify-content: center; 
-      color: #A0B8E0; font-size: 1rem; 
-      transition: all 0.3s var(--ease-spring); 
+    .footer-social-btn {
+      width: 40px; height: 40px; border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex; align-items: center; justify-content: center;
+      color: #A0B8E0; font-size: 1rem;
+      transition: all 0.3s var(--ease-spring);
     }
-    .footer-social-btn:hover, .footer-social-btn:active { 
-      background: var(--primary-blue); border-color: var(--primary-blue); 
-      color: #fff; transform: translateY(-3px) scale(1.05); 
-      box-shadow: 0 6px 20px rgba(23, 105, 255, 0.4); 
+    .footer-social-btn:hover, .footer-social-btn:active {
+      background: var(--primary-blue); border-color: var(--primary-blue);
+      color: #fff; transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(23, 105, 255, 0.4);
     }
-    
-    .footer-bottom { 
-      text-align: center; 
-      border-top: 1px solid rgba(255,255,255,0.08); 
-      padding-top: 28px; font-size: 0.83rem; color: #6A7C9A; 
+    .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 28px; font-size: 0.83rem; color: #6A7C9A; }
+
+    /* ============================================================
+       FLOATING ACTION BUTTONS
+    ============================================================ */
+    .fab-group { position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 12px; z-index: 999; align-items: flex-end; }
+    .fab {
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.15rem;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.3s;
+      position: relative;
+    }
+    .fab:hover, .fab:active { transform: scale(1.08); }
+    .fab-whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); box-shadow: 0 10px 24px rgba(37,211,102,0.4); }
+    .fab-call { background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark)); box-shadow: 0 10px 24px rgba(23,105,255,0.4); }
+    .fab-backtop {
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+      box-shadow: var(--shadow-glow-blue);
+      opacity: 0; visibility: hidden; transform: translateY(20px) scale(0.8);
+      transition: all 0.4s var(--ease-spring);
+    }
+    .fab-backtop.visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+    .fab-backtop:active { transform: scale(0.9); }
+    @media (pointer: fine) {
+      .fab[data-tooltip]::before {
+        content: attr(data-tooltip);
+        position: absolute; right: calc(100% + 12px); top: 50%;
+        transform: translateY(-50%) translateX(6px);
+        background: var(--text-navy); color: #fff;
+        padding: 6px 12px; border-radius: var(--radius-sm);
+        font-size: 0.75rem; font-weight: 600; white-space: nowrap;
+        opacity: 0; pointer-events: none;
+        transition: opacity 0.25s, transform 0.25s var(--ease-spring);
+        box-shadow: 0 4px 14px rgba(10,30,60,0.25);
+      }
+      .fab[data-tooltip]:hover::before { opacity: 1; transform: translateY(-50%) translateX(0); }
     }
 
-    .back-to-top { 
-      position: fixed; bottom: 30px; right: 30px; 
-      width: 48px; height: 48px; 
-      background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light)); 
-      color: #fff; border-radius: var(--radius-full); 
-      display: flex; align-items: center; justify-content: center; 
-      font-size: 1.1rem; box-shadow: var(--shadow-glow-blue); 
-      z-index: 999; opacity: 0; visibility: hidden; 
-      transform: translateY(20px) scale(0.8); 
-      transition: all 0.4s var(--ease-spring); 
-      -webkit-tap-highlight-color: transparent;
-    }
-    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
-    .back-to-top:active { transform: scale(0.9); }
-
-    .reveal { 
-      opacity: 0; transform: translateY(40px) scale(0.96); 
-      filter: blur(4px); 
-      transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo), filter 0.9s var(--ease-out-expo); 
+    .reveal {
+      opacity: 0; transform: translateY(40px) scale(0.96);
+      filter: blur(4px);
+      transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo), filter 0.9s var(--ease-out-expo);
     }
     .reveal.visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     .reveal-delay-1 { transition-delay: 0.1s; }
     .reveal-delay-2 { transition-delay: 0.2s; }
 
-    /* ============================================================
-       MOBILE TOUCH RIPPLES (GLOBAL)
-    ============================================================ */
     .ripple {
       position: absolute; border-radius: 50%; transform: scale(0);
-      animation: rippleEffect 0.7s ease-out; 
+      animation: rippleEffect 0.7s ease-out;
       background: rgba(23, 105, 255, 0.35);
       pointer-events: none; z-index: 9999;
     }
     .ripple.gold { background: rgba(255, 184, 0, 0.4); }
-    @keyframes rippleEffect { 
+    @keyframes rippleEffect {
       0% { transform: scale(0); opacity: 1; }
-      100% { transform: scale(4); opacity: 0; } 
-    }
-    
-    .tap-glow {
-      position: absolute; border-radius: 50%;
-      pointer-events: none; z-index: 5;
-      background: radial-gradient(circle, rgba(255, 184, 0, 0.5), transparent 70%);
-      transform: scale(0);
-      animation: tapGlow 0.6s ease-out;
-    }
-    @keyframes tapGlow {
-      0% { transform: scale(0); opacity: 1; }
-      100% { transform: scale(3); opacity: 0; }
+      100% { transform: scale(4); opacity: 0; }
     }
 
     /* ============================================================
        RESPONSIVE
     ============================================================ */
-    @media (max-width: 960px) {
-      nav ul { gap: 0; } 
-      nav a { padding: 0.5rem 0.75rem; font-size: 0.85rem; } 
-      .hero { padding: 140px 20px 240px; }
+    @media (max-width: 1080px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 90px 6% 120px; min-height: auto; }
+      .hero-left { margin: 0 auto; }
+      .hero-cta-group { justify-content: center; }
+      .hero-stat-chips { justify-content: center; }
+      .hero-right { margin-top: 40px; }
+      .player-spotlight { max-width: 360px; margin: 0 auto; transform: perspective(1200px) rotateY(0) rotateX(0); animation: none; }
+      .slider-dots { left: 50%; transform: translateX(-50%); }
     }
-    
+
+    @media (max-width: 960px) {
+      nav ul { gap: 0; }
+      nav a { padding: 0.5rem 0.75rem; font-size: 0.85rem; }
+    }
+
     @media (max-width: 820px) {
       header { padding: 0.8rem 4%; flex-wrap: wrap; }
       .menu-toggle { display: flex; }
-      nav { 
-        width: 100%; max-height: 0; overflow: hidden; 
-        transition: max-height 0.4s var(--ease-smooth); 
-      }
+      nav { width: 100%; max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease-smooth); }
       nav.open { max-height: 500px; }
-      nav ul { 
-        flex-direction: column; gap: 4px; padding: 16px 0 8px; 
-        width: 100%; 
-      }
-      nav a { 
-        display: block; padding: 14px 18px; font-size: 0.95rem; 
-        border-radius: var(--radius-sm); 
-        -webkit-tap-highlight-color: transparent;
-        position: relative; overflow: hidden;
-      }
+      nav ul { flex-direction: column; gap: 4px; padding: 16px 0 8px; width: 100%; }
+      nav a { display: block; padding: 14px 18px; font-size: 0.95rem; border-radius: var(--radius-sm); }
       nav a:active { background: var(--bg-ice); transform: scale(0.98); }
       .nav-pill { display: none !important; }
-      
-      .hero { padding: 120px 20px 260px; min-height: 620px; }
-      .hero h1 { font-size: 2.1rem; }
+
+      .hero { padding: 80px 5% 100px; }
+      .hero h1 { font-size: clamp(2.4rem, 9vw, 3.6rem); }
       .hero p { font-size: 0.96rem; }
       .hero-cta-group { gap: 12px; }
       .btn-gold, .btn-outline-light { padding: 15px 30px; font-size: 0.92rem; }
       .btn-gold:active, .btn-outline-light:active { transform: scale(0.96); }
-      
-      .hero-stats { padding: 16px 10px; }
-      .hero-stat { padding: 0 16px; }
-      .hero-stat-val { font-size: 1.2rem; }
-      .slider-dots { bottom: 190px; }
-      
+
       .form-container { padding: 36px 24px; }
       section { padding: 64px 5%; }
       .coach-img { height: 240px; }
       .section-subtitle { margin-bottom: 40px; }
-      
-      /* Mobile card — tap gives 3D tilt moment */
+
       .card:active, .coach-card:active, .player-card:active {
         transform: perspective(800px) rotateX(2deg) rotateY(-2deg) scale(0.98) !important;
         box-shadow: 0 20px 40px rgba(23, 105, 255, 0.15);
       }
+
+      .fab-group { bottom: 16px; right: 16px; gap: 10px; }
+      .fab { width: 48px; height: 48px; font-size: 1.05rem; }
     }
-    
+
     @media (max-width: 560px) {
-      .hero { padding: 100px 16px 320px; min-height: 680px; }
-      .hero h1 { font-size: 1.7rem; letter-spacing: -1px; }
+      .hero { padding: 70px 4% 90px; }
+      .hero h1 { font-size: 2.4rem; letter-spacing: 1px; }
       .hero-badge { font-size: 0.68rem; padding: 6px 14px; }
       .hero p { font-size: 0.9rem; margin-bottom: 30px; }
       .hero-cta-group { flex-direction: column; width: 100%; }
       .btn-gold, .btn-outline-light { width: 100%; padding: 16px 24px; }
-      
-      .hero-stats { flex-direction: column; gap: 0; padding: 0; }
-      .hero-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 12px 16px; width: 100%; }
-      .hero-stat:last-child { border-bottom: none; }
-      .hero-stat-val { font-size: 1.2rem; }
-      .slider-dots { bottom: 340px; }
-      
+      .hero-stat-chips { gap: 10px; margin-top: 32px; }
+      .hero-stat-chip { flex: 1 1 calc(50% - 10px); padding: 12px 14px; }
+      .hero-stat-val { font-size: 1.6rem; }
+
+      .player-spotlight { max-width: 300px; }
+      .spotlight-name { font-size: 1.6rem; }
+      .spotlight-info { padding: 16px; }
+
       .grid-3 { grid-template-columns: 1fr; }
       .tab-content.active { grid-template-columns: 1fr; }
       .player-stats { flex-direction: column; gap: 10px; }
-      .stat-box { display: flex; justify-content: space-between; align-items: center; padding: 0 8px; }
+      .stat-box { display: flex; justify-content: space-between; align-items: center; padding: 0 8px; flex-wrap: wrap; }
       .stat-lbl { margin-left: 8px; }
-      
-      .back-to-top { bottom: 20px; right: 20px; width: 44px; height: 44px; }
+      .stat-fill-bar { width: 100%; margin-top: 4px; }
+
       .gallery-tabs { gap: 4px; padding: 4px; }
       .tab-btn { padding: 10px 18px; font-size: 0.82rem; }
-      
+
       .form-container { padding: 30px 20px; border-radius: var(--radius-lg); }
     }
-    
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { 
-        animation-duration: 0.01ms !important; 
-        animation-iteration-count: 1 !important; 
-        transition-duration: 0.01ms !important; 
-      }
-      html { scroll-behavior: auto; } 
-      .slide.active { animation: none; }
-      .cursor-dot, .cursor-ring { display: none; }
-    }
 
-    /* Mobile-only parallax hint */
-    @media (pointer: coarse) {
-      .hero-content { animation: mobileHeroFloat 6s ease-in-out infinite; }
-      @keyframes mobileHeroFloat {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-6px); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
+      html { scroll-behavior: auto; }
+      .slide.active { animation: none; }
+      .cursor-dot, .cursor-ring, .cursor-trail { display: none !important; }
+      .player-spotlight { animation: none; transform: none; }
+      .hero-mesh::before, .hero-mesh::after { animation: none; }
+      .tab-content.active > * { animation: none; }
     }
   </style>
-  
-  <meta name="google-adsense-account" content="ca-pub-8935031969968317">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8935031969968317" crossorigin="anonymous"></script>
-  <link rel="icon" type="image/jpeg" href="assets/favicon.png">
 </head>
 <body>
 
-  <!-- Cursor -->
+  <div id="page-wipe" aria-hidden="true"></div>
   <div class="cursor-dot"></div>
   <div class="cursor-ring"></div>
   <div class="noise-overlay"></div>
-
   <div class="scroll-progress" id="scrollProgress"></div>
   <canvas id="bg-canvas"></canvas>
 
-  <!-- HEADER -->
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
   <header id="mainHeader">
     <div class="logo-container">
       <img src="assets/logo.png" alt="STARXI Cricket Academy Logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
@@ -919,14 +1131,14 @@
         <div class="logo-subtext">Barhalganj, Chillupar, UP</div>
       </div>
     </div>
-    
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
-    
+
     <nav id="mainNav">
       <ul>
-        <span class="nav-pill"></span>
+        <li class="nav-pill" aria-hidden="true"></li>
         <li><a href="#about">About</a></li>
         <li><a href="#coaches">Coaches</a></li>
         <li><a href="#top-players">Top Players</a></li>
@@ -936,19 +1148,25 @@
     </nav>
   </header>
 
-  <!-- TICKER -->
+  <!-- ============================================================
+       TICKER
+  ============================================================ -->
   <div class="ticker-wrap">
     <div class="ticker">
       <div class="ticker-item"><i class="fas fa-trophy"></i> <span>U-14 WINNER TROPHY 2026</span> — Congratulations to our young champions!</div>
       <div class="ticker-item"><i class="fas fa-calendar-alt"></i> <span>UPCOMING MATCH:</span> STARXI vs Ghoshi XI — This Sunday at 9:00 AM</div>
       <div class="ticker-item"><i class="fas fa-star"></i> <span>NEW BATCH STARTING:</span> Summer Camp Admissions Open — Limited Seats!</div>
+      <div class="ticker-item"><span class="live-dot"></span> <span>LIVE:</span> STARXI 142/3 (14.2) vs GHOSI 98/5 (12.0)</div>
       <div class="ticker-item"><i class="fas fa-trophy"></i> <span>U-14 WINNER TROPHY 2026</span> — Congratulations to our young champions!</div>
       <div class="ticker-item"><i class="fas fa-calendar-alt"></i> <span>UPCOMING MATCH:</span> STARXI vs Ghoshi XI — This Sunday at 9:00 AM</div>
       <div class="ticker-item"><i class="fas fa-star"></i> <span>NEW BATCH STARTING:</span> Summer Camp Admissions Open — Limited Seats!</div>
+      <div class="ticker-item"><span class="live-dot"></span> <span>LIVE:</span> STARXI 142/3 (14.2) vs GHOSI 98/5 (12.0)</div>
     </div>
   </div>
 
-  <!-- HERO -->
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
   <section class="hero">
     <div class="hero-slides">
       <div class="slide active" style="background-image: url('assets/hero-slide1.jpg'), url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1600&q=80');"></div>
@@ -956,19 +1174,18 @@
       <div class="slide" style="background-image: url('assets/hero-slide3.jpg'), url('https://images.unsplash.com/photo-1512716676841-9ee082c89220?auto=format&fit=crop&w=1600&q=80');"></div>
     </div>
     <div class="hero-overlay"></div>
-    <div class="hero-orbs">
-      <div class="hero-orb"></div>
-      <div class="hero-orb"></div>
-      <div class="hero-orb"></div>
-    </div>
+    <div class="hero-mesh"></div>
 
-    <div class="hero-content">
+    <div class="hero-left">
       <div class="hero-badge">
         <i class="fas fa-trophy"></i>
-        Premier Cricket Academy in Uttar Pradesh
+        Premier Cricket Academy · Uttar Pradesh
       </div>
-      <h1>Train Like a Pro.<br>Play Like a <span class="highlight">Champion.</span></h1>
-      <p>Barhalganj's premier cricket training institute featuring professional turf wickets, video biomechanics, expert bowling/batting/fitness coaching, and competitive tournament pathways.</p>
+      <h1>
+        <span class="line-1">TRAIN LIKE A PRO.</span>
+        <span class="line-2" id="heroHighlight">PLAY LIKE A CHAMPION.</span>
+      </h1>
+      <p>Barhalganj's premier cricket training institute — professional turf wickets, video biomechanics, expert coaching, and a proven tournament pathway for every age group.</p>
       <div class="hero-cta-group">
         <a href="#admission" class="btn-gold magnetic">
           <span>Apply For Admission</span>
@@ -979,23 +1196,70 @@
           <span>Explore Academy</span>
         </a>
       </div>
+
+      <div class="hero-stat-chips">
+        <div class="hero-stat-chip">
+          <div class="hero-stat-val" data-count="500">0</div>
+          <div class="hero-stat-lbl">Players Trained</div>
+        </div>
+        <div class="hero-stat-chip">
+          <div class="hero-stat-val" data-count="15">0</div>
+          <div class="hero-stat-lbl">Trophies</div>
+        </div>
+        <div class="hero-stat-chip">
+          <div class="hero-stat-val" data-count="8">0</div>
+          <div class="hero-stat-lbl">Coaches</div>
+        </div>
+        <div class="hero-stat-chip">
+          <div class="hero-stat-val" data-count="12">0</div>
+          <div class="hero-stat-lbl">Years</div>
+        </div>
+      </div>
     </div>
 
-    <div class="hero-stats">
-      <div class="hero-stat"><div class="hero-stat-val" data-count="500">0</div><div class="hero-stat-lbl">Players Trained</div></div>
-      <div class="hero-stat"><div class="hero-stat-val" data-count="15">0</div><div class="hero-stat-lbl">Tournament Wins</div></div>
-      <div class="hero-stat"><div class="hero-stat-val" data-count="8">0</div><div class="hero-stat-lbl">Expert Coaches</div></div>
-      <div class="hero-stat"><div class="hero-stat-val" data-count="12">0</div><div class="hero-stat-lbl">Years Experience</div></div>
+    <div class="hero-right">
+      <div class="player-spotlight">
+        <div class="spotlight-glow"></div>
+        <div class="spotlight-img-wrap">
+          <img class="spotlight-img" id="spotlightImg"
+               src="assets/player1.jpg" alt="Featured player"
+               onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80';">
+          <div class="spotlight-grad"></div>
+          <div class="spotlight-badge">
+            <span class="dot-live"></span> Featured Player
+          </div>
+        </div>
+        <div class="spotlight-info">
+          <div class="spotlight-name" id="spotlightName">VINAYAK RAI</div>
+          <div class="spotlight-role" id="spotlightRole">Opening Batsman · U-19</div>
+          <div class="spotlight-stats">
+            <div class="spotlight-stat">
+              <div class="spotlight-stat-val" id="spotlightStat1">3733</div>
+              <div class="spotlight-stat-lbl">Runs</div>
+            </div>
+            <div class="spotlight-stat">
+              <div class="spotlight-stat-val" id="spotlightStat2">30.0</div>
+              <div class="spotlight-stat-lbl">Average</div>
+            </div>
+            <div class="spotlight-stat">
+              <div class="spotlight-stat-val" id="spotlightStat3">5</div>
+              <div class="spotlight-stat-lbl">100s</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="slider-dots">
-      <div class="dot active" onclick="setSlide(0)"></div>
-      <div class="dot" onclick="setSlide(1)"></div>
-      <div class="dot" onclick="setSlide(2)"></div>
+      <div class="dot active" data-slide="0" aria-label="Slide 1"></div>
+      <div class="dot" data-slide="1" aria-label="Slide 2"></div>
+      <div class="dot" data-slide="2" aria-label="Slide 3"></div>
     </div>
   </section>
 
-  <!-- ABOUT -->
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
   <section id="about">
     <div class="section-label reveal"><i class="fas fa-star"></i> Why Choose Us</div>
     <h2 class="section-title reveal">Why Choose STARXI Academy?</h2>
@@ -1003,21 +1267,21 @@
     <div class="grid-3">
       <div class="card reveal tilt">
         <div class="card-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
         </div>
         <h3>Elite Turf Wickets</h3>
         <p>Train on professionally maintained turf wickets crafted to replicate competitive match conditions and true bounce.</p>
       </div>
       <div class="card reveal reveal-delay-1 tilt">
         <div class="card-icon">
-          <svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7zM14 5H3c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5V7zM14 5H3c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2z"/></svg>
         </div>
-        <h3>Video Biomechanics Analysis</h3>
+        <h3>Video Biomechanics</h3>
         <p>State-of-the-art camera setups for frame-by-frame analysis of bowling actions, batting posture, and biomechanics.</p>
       </div>
       <div class="card reveal reveal-delay-2 tilt">
         <div class="card-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="7"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/></svg>
         </div>
         <h3>Tournament Pathways</h3>
         <p>Direct exposure to regional, district, and state-level cricket tournaments with dedicated talent scouting support.</p>
@@ -1025,16 +1289,18 @@
     </div>
   </section>
 
-  <!-- COACHES -->
+  <!-- ============================================================
+       COACHES
+  ============================================================ -->
   <section id="coaches">
     <div class="section-label reveal"><i class="fas fa-user-tie"></i> Our Team</div>
     <h2 class="section-title reveal">Our Expert Coaching Staff</h2>
     <p class="section-subtitle reveal">Guided by experienced mentors in technical mastery, tactical intellect, and athletic conditioning.</p>
-    
+
     <div class="grid-3">
       <div class="coach-card reveal tilt">
         <div class="coach-img-wrap">
-          <img class="coach-img" src="assets/head-coach.jpg" alt="Head Coach" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';">
+          <img class="coach-img" src="assets/head-coach.jpg" alt="Head Coach" loading="lazy" decoding="async" width="600" height="280" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';">
         </div>
         <div class="coach-info">
           <div class="coach-role">Head Cricket Coach</div>
@@ -1045,7 +1311,7 @@
 
       <div class="coach-card reveal reveal-delay-1 tilt">
         <div class="coach-img-wrap">
-          <img class="coach-img" src="assets/bowling-batting-coach.jpg" alt="Bowling and Batting Coach" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80';">
+          <img class="coach-img" src="assets/bowling-batting-coach.jpg" alt="Bowling and Batting Coach" loading="lazy" decoding="async" width="600" height="280" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80';">
         </div>
         <div class="coach-info">
           <div class="coach-role">Bowling &amp; Batting Specialist</div>
@@ -1056,7 +1322,7 @@
 
       <div class="coach-card reveal reveal-delay-2 tilt">
         <div class="coach-img-wrap">
-          <img class="coach-img" src="assets/physical-trainer.jpg" alt="Physical Fitness Trainer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80';">
+          <img class="coach-img" src="assets/physical-trainer.jpg" alt="Physical Fitness Trainer" loading="lazy" decoding="async" width="600" height="280" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80';">
         </div>
         <div class="coach-info">
           <div class="coach-role">Head Physical &amp; Strength Trainer</div>
@@ -1067,155 +1333,285 @@
     </div>
   </section>
 
-  <!-- GLOBAL PLAYERS -->
+  <!-- ============================================================
+       GLOBAL PLAYERS
+  ============================================================ -->
   <section id="global-players">
     <div class="section-label reveal"><i class="fas fa-globe"></i> Global Reach</div>
-    <h2 class="section-title reveal">OUR PLAYERS, GLOBAL REACH</h2>
-    <p class="section-subtitle reveal">From Mumbai to international cricket grounds, our academy players are showcasing their talent across cities, states, and countries.</p>
+    <h2 class="section-title reveal">Our Players, Global Reach</h2>
+    <p class="section-subtitle reveal">Our academy players are continuously showcasing their talent and competing at the highest levels, earning opportunities across local circuits, state-level tournaments, and global arenas. Their commitment to excellence reflects in every match they play as they represent our training standards on grounds near and far.</p>
 
     <div class="grid-3">
       <div class="player-card reveal tilt">
         <div class="player-badge">UTTAR PRADESH</div>
-        <img class="player-img" src="assets/player1.jpg" alt="Player 1" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80';">
+        <img class="player-img" src="assets/player1.jpg" alt="Vinayak Rai" loading="lazy" decoding="async" width="600" height="270" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80';">
         <div class="player-info">
-          <div class="player-name">VINAYAK RAI </div>
-          <div class="player-category">Top-order Batsman </div>
+          <div class="player-name">VINAYAK RAI</div>
+          <div class="player-category">Top-order Batsman</div>
           <div class="player-stats">
-            <div class="stat-box"><div class="stat-val">CAMP U-14 UPCA</div><div class="stat-lbl">In 120 </div></div>
+            <div class="stat-box">
+              <div><span class="stat-val">CAMP U-14 UPCA</span></div>
+              <div class="stat-lbl">In 120</div>
+              <div class="stat-fill-bar" style="--pct: 85%;"></div>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="player-card reveal reveal-delay-1 tilt">
-        <div class="player-badge">UTTAR PRADESH </div>
-        <img class="player-img" src="assets/player4.jpg" alt="Player 2" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80';">
+        <div class="player-badge">UTTAR PRADESH</div>
+        <img class="player-img" src="assets/player4.jpg" alt="Akshat Chaturvedi" loading="lazy" decoding="async" width="600" height="270" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80';">
         <div class="player-info">
-          <div class="player-name">AKSHAT CHATURVEDI </div>
-          <div class="player-category">Right-Arm| Medium</div>
+          <div class="player-name">AKSHAT CHATURVEDI</div>
+          <div class="player-category">Right-Arm | Medium</div>
           <div class="player-stats">
-            <div class="stat-box"><div class="stat-val">CAMP U-14 / U-16  UPCA</div><div class="stat-lbl">In 120 & 60 </div></div>
+            <div class="stat-box">
+              <div><span class="stat-val">CAMP U-14 / U-16 UPCA</span></div>
+              <div class="stat-lbl">In 120 &amp; 60</div>
+              <div class="stat-fill-bar" style="--pct: 78%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card reveal reveal-delay-1 tilt">
+        <div class="player-badge">UTTAR PRADESH</div>
+        <img class="player-img" src="assets/player5.jpg" alt="Rajat Gupta" loading="lazy" decoding="async" width="600" height="270" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80';">
+        <div class="player-info">
+          <div class="player-name">RAJAT GUPTA</div>
+          <div class="player-category">Right-Arm | OFF-SPIN</div>
+          <div class="player-stats">
+            <div class="stat-box">
+              <div><span class="stat-val">CAMP U-14 / U-19 / U-16 UPCA</span></div>
+              <div class="stat-lbl">In 120 &amp; 60</div>
+              <div class="stat-fill-bar" style="--pct: 78%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card reveal reveal-delay-1 tilt">
+        <div class="player-badge">THAILAND</div>
+        <img class="player-img" src="assets/player6.jpg" alt="Raghvendra Yadav" loading="lazy" decoding="async" width="600" height="270" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80';">
+        <div class="player-info">
+          <div class="player-name">RAGHVENDRA YADAV</div>
+          <div class="player-category">Top-order batsman</div>
+          <div class="player-stats">
+            <div class="stat-box">
+              <div><span class="stat-val">ZONAL CAMP U-19 | DIV-1 (FIRST-CLASS) CAT</span></div>
+              <div class="stat-lbl">Cricket Association of Thailand</div>
+              <div class="stat-fill-bar" style="--pct: 78%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card reveal reveal-delay-1 tilt">
+        <div class="player-badge">MUMBAI</div>
+        <img class="player-img" src="assets/player7.jpg" alt="Priyansh Gupta" loading="lazy" decoding="async" width="600" height="270" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80';">
+        <div class="player-info">
+          <div class="player-name">PRIYANSH GUPTA</div>
+          <div class="player-category">Right-Arm Medium | Middle Order Batter</div>
+          <div class="player-stats">
+            <div class="stat-box">
+              <div><span class="stat-val">ZONAL CAMP U-19 | MCA U-19 CAMP</span></div>
+              <div class="stat-lbl">Cricket Association of Mumbai</div>
+              <div class="stat-fill-bar" style="--pct: 78%;"></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TOP PLAYERS -->
+  <!-- ============================================================
+       TOP PLAYERS — SENIORS
+  ============================================================ -->
   <section id="top-players">
     <div class="section-label reveal"><i class="fas fa-medal"></i> Star Athletes</div>
     <h2 class="section-title reveal">Top Academy Athletes</h2>
     <p class="section-subtitle reveal">Celebrating our standout performers leading in runs, wickets, and tournament victories.</p>
-    
+
     <h3 class="section-title reveal" style="font-size: 1.4rem; margin-top: 20px; margin-bottom: 30px; letter-spacing: -0.5px;">SENIORS</h3>
     <div class="grid-3">
       <div class="player-card reveal tilt">
         <div class="player-badge">Top Batsman</div>
-        <img class="player-img" src="assets/player1.jpg" alt="Vinayak Rai" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80';">
+        <img class="player-img" src="assets/player1.jpg" alt="Vinayak Rai" loading="lazy" decoding="async" width="600" height="270" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80';">
         <div class="player-info">
           <div class="player-name">VINAYAK RAI</div>
           <div class="player-category">Under 19 | Opening Batsman</div>
           <div class="player-stats">
-            <div class="stat-box"><div class="stat-val">3733</div><div class="stat-lbl">Runs</div></div>
-            <div class="stat-box"><div class="stat-val">30</div><div class="stat-lbl">Average</div></div>
-            <div class="stat-box"><div class="stat-val">5</div><div class="stat-lbl">100s</div></div>
+            <div class="stat-box"><div class="stat-val">3733</div><div class="stat-lbl">Runs</div><div class="stat-fill-bar" style="--pct: 88%;"></div></div>
+            <div class="stat-box"><div class="stat-val">30</div><div class="stat-lbl">Average</div><div class="stat-fill-bar" style="--pct: 70%;"></div></div>
+            <div class="stat-box"><div class="stat-val">5</div><div class="stat-lbl">100s</div><div class="stat-fill-bar" style="--pct: 55%;"></div></div>
           </div>
         </div>
       </div>
 
       <div class="player-card reveal reveal-delay-1 tilt">
         <div class="player-badge">Top Batsman</div>
-        <img class="player-img" src="assets/player2.jpg" alt="Abhinav Tiwari" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80';">
+        <img class="player-img" src="assets/player2.jpg" alt="Abhinav Tiwari" loading="lazy" decoding="async" width="600" height="270" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80';">
         <div class="player-info">
           <div class="player-name">ABHINAV TIWARI</div>
           <div class="player-category">Under 19 | Wicketkeeper (C)</div>
           <div class="player-stats">
-            <div class="stat-box"><div class="stat-val">4218</div><div class="stat-lbl">RUNS</div></div>
-            <div class="stat-box"><div class="stat-val">40</div><div class="stat-lbl">AVERAGE</div></div>
-            <div class="stat-box"><div class="stat-val">13</div><div class="stat-lbl">100S</div></div>
+            <div class="stat-box"><div class="stat-val">4218</div><div class="stat-lbl">Runs</div><div class="stat-fill-bar" style="--pct: 95%;"></div></div>
+            <div class="stat-box"><div class="stat-val">40</div><div class="stat-lbl">Average</div><div class="stat-fill-bar" style="--pct: 85%;"></div></div>
+            <div class="stat-box"><div class="stat-val">13</div><div class="stat-lbl">100s</div><div class="stat-fill-bar" style="--pct: 92%;"></div></div>
           </div>
         </div>
       </div>
 
       <div class="player-card reveal reveal-delay-2 tilt">
         <div class="player-badge">Best Bowler</div>
-        <img class="player-img" src="assets/player3.jpg" alt="Kishan Yadav" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=600&q=80';">
+        <img class="player-img" src="assets/player3.jpg" alt="Kishan Yadav" loading="lazy" decoding="async" width="600" height="270" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=600&q=80';">
         <div class="player-info">
           <div class="player-name">KISHAN YADAV</div>
           <div class="player-category">Under 19 | Right-Arm Medium</div>
           <div class="player-stats">
-            <div class="stat-box"><div class="stat-val">5.82</div><div class="stat-lbl">Economy</div></div>
-            <div class="stat-box"><div class="stat-val">88</div><div class="stat-lbl">Wickets</div></div>
-            <div class="stat-box"><div class="stat-val">77</div><div class="stat-lbl">Matches</div></div>
+            <div class="stat-box"><div class="stat-val">5.82</div><div class="stat-lbl">Economy</div><div class="stat-fill-bar" style="--pct: 72%;"></div></div>
+            <div class="stat-box"><div class="stat-val">88</div><div class="stat-lbl">Wickets</div><div class="stat-fill-bar" style="--pct: 80%;"></div></div>
+            <div class="stat-box"><div class="stat-val">77</div><div class="stat-lbl">Matches</div><div class="stat-fill-bar" style="--pct: 65%;"></div></div>
           </div>
         </div>
       </div>
 
       <div class="player-card reveal tilt">
         <div class="player-badge">Top Bowler</div>
-        <img class="player-img" src="assets/player4.jpg" alt="Akshat" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';">
+        <img class="player-img" src="assets/player4.jpg" alt="Akshat" loading="lazy" decoding="async" width="600" height="270" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';">
         <div class="player-info">
           <div class="player-name">AKSHAT</div>
           <div class="player-category">Under 19 | Right-Arm Medium</div>
           <div class="player-stats">
-            <div class="stat-box"><div class="stat-val">4.8</div><div class="stat-lbl">Economy</div></div>
-            <div class="stat-box"><div class="stat-val">217</div><div class="stat-lbl">Wickets</div></div>
-            <div class="stat-box"><div class="stat-val">133</div><div class="stat-lbl">Matches</div></div>
+            <div class="stat-box"><div class="stat-val">4.8</div><div class="stat-lbl">Economy</div><div class="stat-fill-bar" style="--pct: 90%;"></div></div>
+            <div class="stat-box"><div class="stat-val">217</div><div class="stat-lbl">Wickets</div><div class="stat-fill-bar" style="--pct: 98%;"></div></div>
+            <div class="stat-box"><div class="stat-val">133</div><div class="stat-lbl">Matches</div><div class="stat-fill-bar" style="--pct: 88%;"></div></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- MEDIA & LIVE -->
+  <!-- ============================================================
+       TOP PLAYERS — JUNIORS
+  ============================================================ 
+  <section id="junior-players">
+    <div class="section-label reveal"><i class="fas fa-medal"></i> Star Juniors Athletes</div>
+    <h2 class="section-title reveal">Top Academy Juniors Athletes</h2>
+    <p class="section-subtitle reveal">Celebrating our standout performers leading in runs, wickets, and tournament victories.</p>
+
+    <h3 class="section-title reveal" style="font-size: 1.4rem; margin-top: 20px; margin-bottom: 30px; letter-spacing: -0.5px;">JUNIORS</h3>
+    <div class="grid-3">
+      <div class="player-card reveal tilt">
+        <div class="player-badge">Top Batsman</div>
+        <img class="player-img" src="assets/Jplayer1.jpg" alt="Abhigyan" loading="lazy" decoding="async" width="600" height="270" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80';">
+        <div class="player-info">
+          <div class="player-name">ABHIGYAN</div>
+          <div class="player-category">Under 19 | Opening Batsman</div>
+          <div class="player-stats">
+            <div class="stat-box"><div class="stat-val">3733</div><div class="stat-lbl">Runs</div><div class="stat-fill-bar" style="--pct: 88%;"></div></div>
+            <div class="stat-box"><div class="stat-val">30</div><div class="stat-lbl">Average</div><div class="stat-fill-bar" style="--pct: 70%;"></div></div>
+            <div class="stat-box"><div class="stat-val">5</div><div class="stat-lbl">100s</div><div class="stat-fill-bar" style="--pct: 55%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card reveal reveal-delay-1 tilt">
+        <div class="player-badge">Top Batsman</div>
+        <img class="player-img" src="assets/Jplayer2.jpg" alt="Samar" loading="lazy" decoding="async" width="600" height="270" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80';">
+        <div class="player-info">
+          <div class="player-name">SAMAR</div>
+          <div class="player-category">Under 19 | Wicketkeeper (C)</div>
+          <div class="player-stats">
+            <div class="stat-box"><div class="stat-val">4218</div><div class="stat-lbl">Runs</div><div class="stat-fill-bar" style="--pct: 95%;"></div></div>
+            <div class="stat-box"><div class="stat-val">40</div><div class="stat-lbl">Average</div><div class="stat-fill-bar" style="--pct: 85%;"></div></div>
+            <div class="stat-box"><div class="stat-val">13</div><div class="stat-lbl">100s</div><div class="stat-fill-bar" style="--pct: 92%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card reveal reveal-delay-2 tilt">
+        <div class="player-badge">Best Bowler</div>
+        <img class="player-img" src="assets/Jplayer3.jpg" alt="Kishan Yadav" loading="lazy" decoding="async" width="600" height="270" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=600&q=80';">
+        <div class="player-info">
+          <div class="player-name">KISHAN YADAV</div>
+          <div class="player-category">Under 19 | Right-Arm Medium</div>
+          <div class="player-stats">
+            <div class="stat-box"><div class="stat-val">5.82</div><div class="stat-lbl">Economy</div><div class="stat-fill-bar" style="--pct: 72%;"></div></div>
+            <div class="stat-box"><div class="stat-val">88</div><div class="stat-lbl">Wickets</div><div class="stat-fill-bar" style="--pct: 80%;"></div></div>
+            <div class="stat-box"><div class="stat-val">77</div><div class="stat-lbl">Matches</div><div class="stat-fill-bar" style="--pct: 65%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-card reveal tilt">
+        <div class="player-badge">Top Bowler</div>
+        <img class="player-img" src="assets/Jplayer4.jpg" alt="Akshat" loading="lazy" decoding="async" width="600" height="270" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';">
+        <div class="player-info">
+          <div class="player-name">AKSHAT</div>
+          <div class="player-category">Under 19 | Right-Arm Medium</div>
+          <div class="player-stats">
+            <div class="stat-box"><div class="stat-val">4.8</div><div class="stat-lbl">Economy</div><div class="stat-fill-bar" style="--pct: 90%;"></div></div>
+            <div class="stat-box"><div class="stat-val">217</div><div class="stat-lbl">Wickets</div><div class="stat-fill-bar" style="--pct: 98%;"></div></div>
+            <div class="stat-box"><div class="stat-val">133</div><div class="stat-lbl">Matches</div><div class="stat-fill-bar" style="--pct: 88%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>-->
+
+  <!-- ============================================================
+       MEDIA & LIVE
+  ============================================================ -->
   <section id="gallery">
     <div class="section-label reveal"><i class="fas fa-photo-film"></i> Media Hub</div>
     <h2 class="section-title reveal">Media &amp; Live Action</h2>
     <p class="section-subtitle reveal">Highlights from our daily practice sessions, player drills, and live match broadcasts.</p>
 
     <div class="gallery-tabs reveal">
-      <button class="tab-btn active" onclick="switchTab('photos', event)">Photos</button>
-      <button class="tab-btn" onclick="switchTab('videos', event)">Videos</button>
-      <button class="tab-btn" onclick="switchTab('live', event)">Live Stream</button>
+      <button class="tab-btn active" data-tab="photos" type="button">Photos</button>
+      <button class="tab-btn" data-tab="videos" type="button">Videos</button>
+      <button class="tab-btn" data-tab="live" type="button">Live Stream</button>
     </div>
 
     <div id="photos" class="tab-content active">
       <div class="media-card">
-        <img src="assets/training1.jpg" alt="Turf Practice Session" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80';">
+        <img src="assets/training1.jpg" alt="Turf Practice Session" loading="lazy" decoding="async" width="600" height="230" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80';">
         <div class="media-card-body">
           <h4>EVERY SUNDAY MATCHES</h4>
           <p>Competitive Sunday matches to build skills, teamwork, and match-day confidence.</p>
         </div>
       </div>
       <div class="media-card">
-        <img src="assets/training2.jpg" alt="Turf Practice Session" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80';">
+        <img src="assets/training2.jpg" alt="U-14 Trophy Celebration" loading="lazy" decoding="async" width="600" height="230" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80';">
         <div class="media-card-body">
           <h4>U-14 WINNER TROPHY 2026</h4>
           <p>Celebrating our young champions and their outstanding tournament victory.</p>
         </div>
       </div>
       <div class="media-card">
-        <img src="assets/training3.jpg" alt="Turf Practice Session" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80';">
+        <img src="assets/training3.jpg" alt="U-14 Winning Moments" loading="lazy" decoding="async" width="600" height="230" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80';">
         <div class="media-card-body">
           <h4>U-14 WINNING MOMENTS</h4>
           <p>Capturing the joy, teamwork, and pride behind our U-14 victory.</p>
         </div>
       </div>
       <div class="media-card">
-        <img src="assets/training4.jpg" alt="Turf Practice Session" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80';">
+        <img src="assets/training4.jpg" alt="Senior Players" loading="lazy" decoding="async" width="600" height="230" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80';">
         <div class="media-card-body">
           <h4>SENIORS OF STAR XI CRICKET ACADEMY</h4>
           <p>Experienced players leading the way with passion, discipline, and sportsmanship.</p>
         </div>
       </div>
       <div class="media-card">
-        <img src="assets/training5.jpg" alt="Turf Practice Session" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80';">
+        <img src="assets/training5.jpg" alt="Junior Batch 2026" loading="lazy" decoding="async" width="600" height="230" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80';">
         <div class="media-card-body">
           <h4>JUNIORS U-14 BATCH (2026)</h4>
           <p>Nurturing young talent through dedicated training and competitive cricket.</p>
         </div>
       </div>
       <div class="media-card">
-        <img src="assets/match1.jpg" alt="Match Action" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=600&q=80';">
+        <img src="assets/match1.jpg" alt="Senior U-19 Batch" loading="lazy" decoding="async" width="600" height="230" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=600&q=80';">
         <div class="media-card-body">
           <h4>SENIORS U-19 BATCH (2026)</h4>
           <p>Preparing future champions through hard work, teamwork, and tournament experience.</p>
@@ -1224,839 +1620,735 @@
     </div>
 
     <div id="videos" class="tab-content">
-      <div class="grid-3">
-        <div class="media-card">
-          <a href="https://www.youtube.com/watch?v=YJLkltgP_xY" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;">
-            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
-              <img src="https://img.youtube.com/vi/YJLkltgP_xY/hqdefault.jpg" alt="Batting match vlog" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
-              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
-            </div>
-          </a>
-          <div class="media-card-body">
-            <h4>Batting on a Spin Wicket 🏏🔥</h4>
-            <p>60 runs off 40 balls — match vlog.</p>
+      <div class="media-card">
+        <a href="https://www.youtube.com/watch?v=YJLkltgP_xY" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;">
+          <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+            <img src="https://img.youtube.com/vi/YJLkltgP_xY/hqdefault.jpg" alt="Batting match vlog" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
           </div>
+        </a>
+        <div class="media-card-body">
+          <h4>Batting on a Spin Wicket 🏏🔥</h4>
+          <p>60 runs off 40 balls — match vlog.</p>
         </div>
+      </div>
 
-        <div class="media-card">
-          <a href="https://youtu.be/byvdNAmXRg4" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;">
-            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
-              <img src="https://img.youtube.com/vi/byvdNAmXRg4/hqdefault.jpg" alt="Bowling practice" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
-              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
-            </div>
-          </a>
-          <div class="media-card-body">
-            <h4>Wicket keeping drill against spinner for beginners 🔥</h4>
-            <p>Improve reflexes and advance wicket keeping.</p>
+      <div class="media-card">
+        <a href="https://youtu.be/byvdNAmXRg4" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;">
+          <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+            <img src="https://img.youtube.com/vi/byvdNAmXRg4/hqdefault.jpg" alt="Bowling practice" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
           </div>
+        </a>
+        <div class="media-card-body">
+          <h4>Wicket keeping drill against spinner for beginners 🔥</h4>
+          <p>Improve reflexes and advance wicket keeping.</p>
         </div>
+      </div>
 
-        <div class="media-card">
-          <div class="instagram-embed">
-            <blockquote
-              class="instagram-media"
-              data-instgrm-permalink="https://www.instagram.com/p/C3krVL9spY0/"
-              data-instgrm-version="14"
-              style="width:100%; max-width:540px; margin:auto;">
-            </blockquote>
-          </div>
-          <div class="media-card-body">
-            <h4>U-14 FINAL  WINNER  &amp; 2023-2024</h4>
-            <p>bachpan cricket U-14 championship 2023-2024</p>
-          </div>
+      <div class="media-card">
+        <div class="instagram-embed" style="min-height:280px;">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/C3krVL9spY0/" data-instgrm-version="14" style="width:100%; max-width:540px; margin:auto;"></blockquote>
         </div>
-        <script async src="https://www.instagram.com/embed.js"></script>
-
-        <div class="media-card">
-          <a href="https://www.youtube.com/watch?v=VIDEO_ID_4" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;">
-            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
-              <img src="https://img.youtube.com/vi/VIDEO_ID_4/hqdefault.jpg" alt="Cricket match highlights" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
-              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
-            </div>
-          </a>
-          <div class="media-card-body">
-            <h4>Match Highlights 🏆</h4>
-            <p>Relive the best moments from the match.</p>
-          </div>
+        <div class="media-card-body">
+          <h4>U-14 FINAL WINNER &amp; 2023-2024</h4>
+          <p>Bachpan cricket U-14 championship 2023-2024</p>
         </div>
+      </div>
 
-        <div class="media-card">
-          <a href="https://www.youtube.com/watch?v=VIDEO_ID_5" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;">
-            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
-              <img src="https://img.youtube.com/vi/VIDEO_ID_5/hqdefault.jpg" alt="Cricket academy training" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;">
-              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff0000;color:white;padding:12px 22px;border-radius:12px;font-size:24px;">▶</div>
-            </div>
+      <div class="media-card">
+        <div class="media-card-body" style="padding: 60px 20px; text-align: center;">
+          <h4>More videos coming soon</h4>
+          <p>Subscribe to our YouTube channel for the latest match highlights.</p>
+          <a href="https://www.youtube.com/@starxicricketacademy" target="_blank" rel="noopener noreferrer" class="btn-gold" style="margin-top:16px; padding: 10px 22px; font-size: 0.88rem;">
+            <i class="fab fa-youtube"></i><span style="position:relative;z-index:2;"> Subscribe</span>
           </a>
-          <div class="media-card-body">
-            <h4>STARXI Academy Training 💪</h4>
-            <p>Training sessions, discipline and teamwork.</p>
-          </div>
         </div>
       </div>
     </div>
 
     <div id="live" class="tab-content">
-      <div class="grid-3">
-        <div class="card tilt">
-          <div class="live-badge"><span class="pulse"></span> LIVE NOW</div>
-          <h3>Ghoshi Cricket Academy vs STARXI Cricket Academy</h3>
-          <p style="margin-bottom: 18px;">Live from Academy Ground, Barhalganj, UP.</p>
-          <a href="https://cricheroes.com/scorecard/27817877/individual/ghosi11-vs-star-11-barhalganj/live" target="_blank" rel="noopener noreferrer" class="btn-gold" style="padding: 12px 24px; font-size: 0.9rem;">Watch Live Broadcast →</a>
-        </div>
+      <div class="card tilt">
+        <div class="live-badge"><span class="pulse"></span> LIVE NOW</div>
+        <h3>Ghoshi Cricket Academy vs STARXI Cricket Academy</h3>
+        <p style="margin-bottom: 18px;">Live from Academy Ground, Barhalganj, UP.</p>
+        <a href="https://cricheroes.com/scorecard/27817877/individual/ghosi11-vs-star-11-barhalganj/live" target="_blank" rel="noopener noreferrer" class="btn-gold" style="padding: 12px 24px; font-size: 0.9rem;">
+          <span>Watch Live Broadcast →</span>
+        </a>
+      </div>
 
-        <div class="card tilt">
-          <div class="live-badge"><span class="pulse"></span> PAST MATCHES</div>
-          <h3>STARXI Cricket Academy vs Ghoshi XI Academy</h3>
-          <p style="margin-bottom: 18px;">Limited 15 over match.</p>
-          <a href="https://cricheroes.com/scorecard/27823953/individual/ghosi11-vs-star-11-barhalganj/summary" target="_blank" rel="noopener noreferrer" class="btn-gold" style="padding: 12px 24px; font-size: 0.9rem;">Watch Live Broadcast →</a>
-        </div>
-
-        <div class="card tilt">
-          <div class="live-badge"><span class="pulse"></span> PAST MATCHES</div>
-          <h3>STARXI Cricket Academy vs RS Gola Cricket Academy</h3>
-          <p style="margin-bottom: 18px;">Senior Team Cricket Match.</p>
-          <a href="https://cricheroes.com/scorecard/27748129/individual/gola-cricket-academy-vs-star-11-barhalganj/summary" target="_blank" rel="noopener noreferrer" class="btn-gold" style="padding: 12px 24px; font-size: 0.9rem;">Watch Live Broadcast →</a>
-        </div>
+      <div class="card tilt">
+        <div class="live-badge"><span class="pulse"></span> UPCOMING</div>
+        <h3>STARXI vs Ghoshi XI — Sunday 9:00 AM</h3>
+        <p style="margin-bottom: 18px;">Next home fixture at Academy Ground, Barhalganj.</p>
+        <a href="#admission" class="btn-outline-light" style="padding: 12px 24px; font-size: 0.9rem; background: rgba(23,105,255,0.08); color: var(--primary-blue); border-color: rgba(23,105,255,0.3);">
+          <span>Get Directions →</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ADMISSION -->
+  <!-- ============================================================
+       ADMISSION FORM
+  ============================================================ -->
   <section id="admission">
     <div class="section-label reveal"><i class="fas fa-clipboard-check"></i> Join Us</div>
-    <h2 class="section-title reveal">Admission Enquiry</h2>
-    <p class="section-subtitle reveal">Secure your slot for trial sessions and academy admissions.</p>
-    
-    <div class="form-container reveal tilt">
-      <form id="enquiryForm" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="b0b08dac-9b5d-437e-b25f-5b3483060f5b">
+    <h2 class="section-title reveal">Apply For Admission</h2>
+    <p class="section-subtitle reveal">Fill out the form below and our team will reach out within 24 hours.</p>
+
+    <div class="form-container reveal">
+      <form id="admissionForm" novalidate>
         <div class="form-group">
-          <label for="full_name">Full Name <span class="required">*</span></label>
-          <input type="text" id="full_name" name="full_name" placeholder="Enter student's full name" required>
+          <label for="name">Full Name <span class="required">*</span></label>
+          <input type="text" id="name" name="name" placeholder="Enter your full name" required autocomplete="name">
         </div>
+
         <div class="form-group">
           <label for="phone">Phone Number <span class="required">*</span></label>
-          <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+          <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" required autocomplete="tel" pattern="[0-9]{10}">
         </div>
+
         <div class="form-group">
-          <label for="email">Email Address <span class="required">*</span></label>
-          <input type="email" id="email" name="email" placeholder="example@domain.com" required>
+          <label for="age">Player Age <span class="required">*</span></label>
+          <input type="number" id="age" name="age" placeholder="Age in years" required min="5" max="60" autocomplete="off">
         </div>
+
         <div class="form-group">
-          <label for="age_category">Age Category <span class="required">*</span></label>
-          <select id="age_category" name="age_category" required>
-            <option value="" disabled selected>Select age group</option>
-            <option value="Under 13">Under 13</option>
-            <option value="Under 16">Under 16</option>
-            <option value="Under 19">Under 19</option>
-            <option value="Senior">Senior (19+)</option>
+          <label for="batch">Preferred Batch</label>
+          <select id="batch" name="batch">
+            <option value="">Select a batch</option>
+            <option value="morning">Morning (6:00 AM – 9:00 AM)</option>
+            <option value="evening">Evening (4:00 PM – 7:00 PM)</option>
+            <option value="weekend">Weekend Only</option>
           </select>
         </div>
+
         <div class="form-group">
-          <label for="notes">Player Details / Primary Speciality</label>
-          <textarea id="notes" name="notes" rows="4" placeholder="E.g. Right-arm fast bowler, batting all-rounder, past experience..."></textarea>
+          <label for="message">Message (Optional)</label>
+          <textarea id="message" name="message" placeholder="Any questions or additional information..."></textarea>
         </div>
-        <button type="submit" id="submitBtn" class="btn-submit">
+
+        <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button type="submit" class="btn-submit" id="submitBtn">
           <i class="fas fa-paper-plane"></i>
-          Submit Enquiry Application
+          <span>Submit Application</span>
         </button>
-        <div id="formStatus" class="form-status"></div>
+
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
       </form>
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
   <footer>
     <div class="footer-wrapper">
       <div class="footer-grid">
         <div>
           <h4>STARXI Cricket Academy</h4>
-          <p>Barhalganj, Chillupar,<br>Uttar Pradesh 273402, India.</p>
-        </div>
-        <div>
-          <h4>Contact &amp; Socials</h4>
-          <p>Instagram: <a href="https://instagram.com" target="_blank" rel="noopener">@starxicricketacademy</a></p>
-          <p>YouTube: <a href="https://www.youtube.com/@starxicricketacademy" target="_blank" rel="noopener">STARXI Cricket Academy Channel</a></p>
+          <p>Premier cricket training institute in Barhalganj, Chillupar, Uttar Pradesh. Building champions since 2014.</p>
           <div class="footer-socials">
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="https://www.youtube.com/@starxicricketacademy" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-            <a href="https://wa.me/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-            <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.youtube.com/@starxicricketacademy" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
           </div>
         </div>
+
         <div>
-          <h4>Location &amp; Directions</h4>
-          <p><a href="https://maps.app.goo.gl/rYTwuMW6xMXApnuP6" target="_blank" rel="noopener" style="color: var(--accent-gold); font-weight: 600;">Open Location on Google Maps →</a></p>
-          <p style="margin-top: 10px; font-size: 0.85rem;">Open daily from 6:00 AM to 7:00 PM</p>
+          <h4>Quick Links</h4>
+          <p><a href="#about">About Academy</a></p>
+          <p><a href="#coaches">Our Coaches</a></p>
+          <p><a href="#top-players">Top Players</a></p>
+          <p><a href="#gallery">Gallery &amp; Live</a></p>
+          <p><a href="#admission">Admission Form</a></p>
+        </div>
+
+        <div>
+          <h4>Contact Us</h4>
+          <p><i class="fas fa-map-marker-alt" style="color: var(--accent-gold); margin-right: 8px;"></i>Academy Ground, Barhalganj, Chillupar, UP</p>
+          <p><i class="fas fa-phone" style="color: var(--accent-gold); margin-right: 8px;"></i>+91 XXXXX XXXXX</p>
+          <p><i class="fas fa-envelope" style="color: var(--accent-gold); margin-right: 8px;"></i>info@starxiacademy.com</p>
+        </div>
+
+        <div>
+          <h4>Training Hours</h4>
+          <p><strong style="color: #fff;">Morning Batch</strong><br>6:00 AM – 9:00 AM</p>
+          <p><strong style="color: #fff;">Evening Batch</strong><br>4:00 PM – 7:00 PM</p>
+          <p><strong style="color: #fff;">Sunday Matches</strong><br>9:00 AM onwards</p>
         </div>
       </div>
+
       <div class="footer-bottom">
-        <p>&copy; 2026 STARXI Cricket Academy. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent-gold);"></i> for the love of cricket.</p>
+        &copy; 2026 STARXI Cricket Academy. All rights reserved. | Barhalganj, Chillupar, Uttar Pradesh
       </div>
     </div>
   </footer>
 
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <i class="fas fa-arrow-up"></i>
-  </button>
+  <!-- ============================================================
+       FLOATING ACTION BUTTONS
+  ============================================================ -->
+  <div class="fab-group">
+    <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="fab fab-whatsapp" data-tooltip="Chat on WhatsApp" aria-label="WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="tel:+91XXXXXXXXXX" class="fab fab-call" data-tooltip="Call Us" aria-label="Call">
+      <i class="fas fa-phone"></i>
+    </a>
+    <button class="fab fab-backtop" id="backTop" data-tooltip="Back to Top" aria-label="Back to top" type="button">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+  </div>
+
+  <!-- ============================================================
+       INSTAGRAM EMBED SCRIPT
+  ============================================================ -->
+  <script async src="//www.instagram.com/embed.js"></script>
 
   <script>
-    /* ============================================================
-       MOBILE DETECTION
-    ============================================================ */
-    const isMobile = window.matchMedia('(pointer: coarse)').matches;
-    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+    (function () {
+      'use strict';
 
-    /* ============================================================
-       HAPTIC FEEDBACK (MOBILE)
-    ============================================================ */
-    function haptic(ms = 10) {
-      if (navigator.vibrate && isMobile) {
-        navigator.vibrate(ms);
+      const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 768;
+
+      function haptic(ms = 10) {
+        try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
       }
-    }
 
-    /* ============================================================
-       GLOBAL TOUCH RIPPLE
-    ============================================================ */
-    document.querySelectorAll('a, button, .tilt, .tab-btn, .dot, .footer-social-btn, .back-to-top').forEach(el => {
-      el.addEventListener('pointerdown', function(e) {
-        if (!isMobile) return;
-        const rect = this.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const size = Math.max(rect.width, rect.height);
-        
-        const ripple = document.createElement('span');
-        ripple.classList.add('ripple');
-        if (this.classList.contains('btn-gold') || this.classList.contains('player-badge')) {
-          ripple.classList.add('gold');
-        }
-        ripple.style.left = `${x - size / 2}px`;
-        ripple.style.top = `${y - size / 2}px`;
-        ripple.style.width = ripple.style.height = `${size}px`;
-        
-        this.style.position = this.style.position || 'relative';
-        this.style.overflow = 'hidden';
-        this.appendChild(ripple);
-        
-        setTimeout(() => ripple.remove(), 700);
-        haptic(8);
-      });
-    });
+      /* ============================================================
+         SCROLL PROGRESS + HEADER
+      ============================================================ */
+      const scrollProgress = document.getElementById('scrollProgress');
+      const header = document.getElementById('mainHeader');
+      const backTop = document.getElementById('backTop');
 
-    /* ============================================================
-       NAV PILL (DESKTOP)
-    ============================================================ */
-    const navLinks = document.querySelectorAll('nav ul li a');
-    const navPill = document.querySelector('.nav-pill');
-    
-    if (navPill && window.innerWidth > 820 && !isMobile) {
-      navLinks.forEach(link => {
-        link.addEventListener('mouseenter', () => {
-          const rect = link.getBoundingClientRect();
-          const parentRect = link.closest('ul').getBoundingClientRect();
-          const left = rect.left - parentRect.left;
-          navPill.style.width = `${rect.width}px`;
-          navPill.style.transform = `translate(${left}px, -50%)`;
-        });
-      });
-      const navList = document.querySelector('nav ul');
-      navList.addEventListener('mouseleave', () => {
-        navPill.style.width = '0px';
-      });
-    }
-
-    /* ============================================================
-       DESKTOP CURSOR
-    ============================================================ */
-    if (isFinePointer && !isMobile) {
-      const dot = document.querySelector('.cursor-dot');
-      const ring = document.querySelector('.cursor-ring');
-      let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
-      let trailCounter = 0;
-
-      window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX; mouseY = e.clientY;
-        dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
-        
-        trailCounter++;
-        if (trailCounter % 3 === 0 && !isReducedMotion) {
-          const trail = document.createElement('div');
-          trail.classList.add('cursor-trail');
-          trail.style.left = `${mouseX}px`;
-          trail.style.top = `${mouseY}px`;
-          document.body.appendChild(trail);
-          setTimeout(() => trail.remove(), 800);
-        }
-      });
-
-      function animateRing() {
-        ringX += (mouseX - ringX) * 0.15;
-        ringY += (mouseY - ringY) * 0.15;
-        ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
-        requestAnimationFrame(animateRing);
-      }
-      animateRing();
-
-      document.querySelectorAll('a, button, .tilt, input, select, textarea').forEach(el => {
-        el.addEventListener('mouseenter', () => { ring.classList.add('hovering'); dot.classList.add('hovering'); });
-        el.addEventListener('mouseleave', () => { ring.classList.remove('hovering'); dot.classList.remove('hovering'); });
-      });
-
-      document.querySelectorAll('.magnetic').forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
-          const rect = btn.getBoundingClientRect();
-          const x = e.clientX - rect.left - rect.width / 2;
-          const y = e.clientY - rect.top - rect.height / 2;
-          btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px) scale(1.05)`;
-        });
-        btn.addEventListener('mouseleave', () => {
-          btn.style.transform = `translate(0px, 0px) scale(1)`;
-        });
-      });
-    }
-
-    /* ============================================================
-       3D TILT — DESKTOP (MOUSE)
-    ============================================================ */
-    if (!isMobile && !isReducedMotion) {
-      document.querySelectorAll('.tilt').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
-          const rotateX = ((y - centerY) / centerY) * -12;
-          const rotateY = ((x - centerX) / centerX) * 12;
-          
-          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
-          card.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
-          card.style.setProperty('--my', `${(y / rect.height) * 100}%`);
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-        });
-      });
-    }
-
-    /* ============================================================
-       MOBILE GYROSCOPE TILT — JAB PHONE TILT KAROGE
-    ============================================================ */
-    if (isMobile && !isReducedMotion) {
-      const tiltCards = document.querySelectorAll('.tilt');
-      
-      function handleOrientation(e) {
-        const beta = Math.max(-30, Math.min(30, e.beta || 0)); // front-back tilt
-        const gamma = Math.max(-30, Math.min(30, e.gamma || 0)); // left-right tilt
-        
-        tiltCards.forEach((card, i) => {
-          // Only apply to cards currently in viewport
-          const rect = card.getBoundingClientRect();
-          if (rect.top < window.innerHeight && rect.bottom > 0) {
-            const rotateX = (beta / 30) * -4;
-            const rotateY = (gamma / 30) * 4;
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-          }
-        });
-      }
-      
-      // Request permission for iOS 13+
-      if (typeof DeviceOrientationEvent !== 'undefined' && 
-          typeof DeviceOrientationEvent.requestPermission === 'function') {
-        // Only ask when user interacts first
-        const askPermission = () => {
-          DeviceOrientationEvent.requestPermission()
-            .then(response => {
-              if (response === 'granted') {
-                window.addEventListener('deviceorientation', handleOrientation);
-              }
-            })
-            .catch(() => {});
-          document.removeEventListener('touchend', askPermission);
-        };
-        document.addEventListener('touchend', askPermission, { once: true });
-      } else {
-        window.addEventListener('deviceorientation', handleOrientation);
-      }
-      
-      // Reset tilt when scroll
       window.addEventListener('scroll', () => {
-        tiltCards.forEach(card => {
-          if (!card.matches(':active')) {
-            card.style.transform = '';
-          }
-        });
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+        if (scrollProgress) scrollProgress.style.width = scrolled + '%';
+        if (header) header.classList.toggle('scrolled', window.scrollY > 40);
+        if (backTop) backTop.classList.toggle('visible', window.scrollY > 500);
       }, { passive: true });
-    }
 
-    /* ============================================================
-       MOBILE SWIPE ON HERO SLIDER
-    ============================================================ */
-    (function initHeroSwipe() {
-      const hero = document.querySelector('.hero');
-      if (!hero) return;
-      let touchStartX = 0;
-      let touchStartY = 0;
-      
-      hero.addEventListener('touchstart', (e) => {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-      }, { passive: true });
-      
-      hero.addEventListener('touchend', (e) => {
-        const touchEndX = e.changedTouches[0].clientX;
-        const touchEndY = e.changedTouches[0].clientY;
-        const diffX = touchEndX - touchStartX;
-        const diffY = touchEndY - touchStartY;
-        
-        if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
-          if (diffX < 0) {
-            // Swipe left → next slide
-            currentSlide = (currentSlide + 1) % slides.length;
-          } else {
-            // Swipe right → previous slide
-            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-          }
-          setSlide(currentSlide);
-          haptic(15);
+      /* ============================================================
+         MENU TOGGLE
+      ============================================================ */
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', () => {
+          const isOpen = mainNav.classList.toggle('open');
+          menuToggle.classList.toggle('active', isOpen);
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        mainNav.querySelectorAll('a').forEach(a => {
+          a.addEventListener('click', () => {
+            mainNav.classList.remove('open');
+            menuToggle.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* ============================================================
+         NAV PILL
+      ============================================================ */
+      const navList = document.querySelector('nav ul');
+      const navPill = document.querySelector('.nav-pill');
+      if (navList && navPill && !isMobile) {
+        const attachNavPill = () => {
+          const links = navList.querySelectorAll('a');
+          links.forEach(link => {
+            link.onmouseenter = () => {
+              const rect = link.getBoundingClientRect();
+              const parentRect = navList.getBoundingClientRect();
+              navPill.style.width = rect.width + 'px';
+              navPill.style.transform = `translate(${rect.left - parentRect.left}px, -50%)`;
+            };
+          });
+          navList.onmouseleave = () => { navPill.style.width = '0px'; };
+        };
+        attachNavPill();
+        window.addEventListener('resize', attachNavPill);
+      }
+
+      /* ============================================================
+         HERO SLIDER
+      ============================================================ */
+      const slides = Array.from(document.querySelectorAll('.hero .slide'));
+      const dots = Array.from(document.querySelectorAll('.slider-dots .dot'));
+      const heroHighlight = document.getElementById('heroHighlight');
+      let currentSlide = 0;
+      let sliderInterval = null;
+      let highlightInterval = null;
+
+      const HIGHLIGHTS = [
+        'PLAY LIKE A CHAMPION.',
+        'TRAIN WITH THE BEST.',
+        'RISE TO THE TOP.',
+        'OWN THE PITCH.'
+      ];
+      let highlightIdx = 0;
+
+      function setSlide(idx) {
+        if (!slides.length) return;
+        currentSlide = ((idx % slides.length) + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+        dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      }
+
+      function nextSlide() { setSlide(currentSlide + 1); }
+
+      function startSlider() {
+        stopSlider();
+        if (slides.length < 2) return;
+        sliderInterval = setInterval(nextSlide, 6000);
+      }
+      function stopSlider() {
+        if (sliderInterval) { clearInterval(sliderInterval); sliderInterval = null; }
+      }
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+          setSlide(i);
           startSlider();
-        }
-      }, { passive: true });
-    })();
+          haptic(10);
+        });
+      });
 
-    /* ============================================================
-       MOBILE SCROLL PARALLAX ON HERO
-    ============================================================ */
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const scrollY = window.scrollY;
-          const heroContent = document.querySelector('.hero-content');
-          const heroBg = document.querySelector('.hero-slides');
-          
-          if (scrollY < window.innerHeight && heroContent) {
-            if (isMobile) {
-              heroContent.style.transform = `translateY(${scrollY * 0.3}px)`;
-              heroContent.style.opacity = 1 - (scrollY / (window.innerHeight * 0.7));
-            } else {
-              heroContent.style.transform = `translateY(${scrollY * 0.4}px)`;
-              heroContent.style.opacity = 1 - (scrollY / (window.innerHeight * 0.8));
-            }
-            if (heroBg) heroBg.style.transform = `translateY(${scrollY * 0.2}px)`;
+      const heroEl = document.querySelector('.hero');
+      if (heroEl) {
+        let touchStartX = 0;
+        heroEl.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+        heroEl.addEventListener('touchend', e => {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 50 && slides.length > 1) {
+            if (dx < 0) setSlide(currentSlide + 1);
+            else setSlide(currentSlide - 1);
+            startSlider();
+            haptic(12);
           }
-          ticking = false;
+        }, { passive: true });
+        heroEl.addEventListener('mouseenter', () => { if (!isMobile) stopSlider(); });
+        heroEl.addEventListener('mouseleave', () => { if (!isMobile) startSlider(); });
+      }
+
+      startSlider();
+
+      if (heroHighlight) {
+        highlightInterval = setInterval(() => {
+          highlightIdx = (highlightIdx + 1) % HIGHLIGHTS.length;
+          heroHighlight.style.opacity = '0';
+          setTimeout(() => {
+            heroHighlight.textContent = HIGHLIGHTS[highlightIdx];
+            heroHighlight.style.opacity = '1';
+          }, 400);
+        }, 5000);
+      }
+
+      /* ============================================================
+         SPOTLIGHT ROTATION
+      ============================================================ */
+      const SPOTLIGHTS = [
+        { img: 'assets/player1.jpg', fallback: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80', name: 'VINAYAK RAI', role: 'Opening Batsman · U-19', s1: '3733', s2: '30.0', s3: '5' },
+        { img: 'assets/player2.jpg', fallback: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80', name: 'ABHINAV TIWARI', role: 'Wicketkeeper (C) · U-19', s1: '4218', s2: '40.0', s3: '13' },
+        { img: 'assets/player3.jpg', fallback: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80', name: 'KISHAN YADAV', role: 'Right-Arm Medium · U-19', s1: '88', s2: '5.82', s3: '77' }
+      ];
+
+      const spotlightImg = document.getElementById('spotlightImg');
+      const spotlightName = document.getElementById('spotlightName');
+      const spotlightRole = document.getElementById('spotlightRole');
+      const spotlightStat1 = document.getElementById('spotlightStat1');
+      const spotlightStat2 = document.getElementById('spotlightStat2');
+      const spotlightStat3 = document.getElementById('spotlightStat3');
+
+      function updateSpotlight(idx) {
+        const p = SPOTLIGHTS[idx];
+        if (!p) return;
+        [spotlightImg, spotlightName, spotlightRole, spotlightStat1, spotlightStat2, spotlightStat3].forEach(el => {
+          if (el) el.style.opacity = '0';
         });
-        ticking = true;
-      }
-    }, { passive: true });
-
-    /* ============================================================
-       HERO SLIDER
-    ============================================================ */
-    let currentSlide = 0;
-    const slides = document.querySelectorAll('.slide');
-    const dots = document.querySelectorAll('.dot');
-    let slideInterval;
-
-    function setSlide(index) {
-      slides.forEach(s => s.classList.remove('active'));
-      dots.forEach(d => d.classList.remove('active'));
-      currentSlide = index;
-      if (slides[currentSlide]) slides[currentSlide].classList.add('active');
-      if (dots[currentSlide]) dots[currentSlide].classList.add('active');
-    }
-
-    function autoSlide() {
-      currentSlide = (currentSlide + 1) % slides.length;
-      setSlide(currentSlide);
-    }
-
-    function startSlider() {
-      clearInterval(slideInterval);
-      slideInterval = setInterval(autoSlide, isMobile ? 5000 : 6000);
-    }
-    startSlider();
-
-    const heroEl = document.querySelector('.hero');
-    if (heroEl && !isMobile) {
-      heroEl.addEventListener('mouseenter', () => clearInterval(slideInterval));
-      heroEl.addEventListener('mouseleave', startSlider);
-    }
-
-    /* ============================================================
-       TABS
-    ============================================================ */
-    function switchTab(tabId, event) {
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-      if (event && event.target) event.target.classList.add('active');
-      const targetContent = document.getElementById(tabId);
-      if (targetContent) targetContent.classList.add('active');
-      haptic(10);
-    }
-
-    /* ============================================================
-       FORM SUBMISSION
-    ============================================================ */
-    async function handleFormSubmit(e) {
-      e.preventDefault();
-      const form = e.target;
-      const statusDiv = document.getElementById('formStatus');
-      const submitBtn = document.getElementById('submitBtn');
-      const originalText = submitBtn.innerHTML;
-
-      statusDiv.className = 'form-status';
-      statusDiv.style.display = 'none';
-
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
-      haptic(20);
-
-      try {
-        const formData = new FormData(form);
-        const object = Object.fromEntries(formData);
-        const json = JSON.stringify(object);
-
-        const response = await fetch(form.action, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: json
-        });
-
-        if (!response.ok) throw new Error('Submission failed');
-
-        statusDiv.textContent = 'Thank you! Your enquiry has been submitted successfully.';
-        statusDiv.className = 'form-status success';
-        statusDiv.style.display = 'block';
-        form.reset();
-        haptic([30, 30, 30]);
-      } catch (err) {
-        statusDiv.textContent = 'Unable to submit enquiry. Please try again.';
-        statusDiv.className = 'form-status error';
-        statusDiv.style.display = 'block';
-        haptic(60);
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
-      }
-    }
-
-    const form = document.getElementById('enquiryForm');
-    if (form) form.addEventListener('submit', handleFormSubmit);
-
-    /* ============================================================
-       MOBILE MENU
-    ============================================================ */
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-
-    if (menuToggle) {
-      menuToggle.addEventListener('click', () => {
-        menuToggle.classList.toggle('active');
-        mainNav.classList.toggle('open');
-        haptic(12);
-      });
-    }
-
-    document.querySelectorAll('nav a').forEach(link => {
-      link.addEventListener('click', () => {
-        menuToggle.classList.remove('active');
-        mainNav.classList.remove('open');
-      });
-    });
-
-    /* ============================================================
-       SCROLL PROGRESS
-    ============================================================ */
-    const scrollProgress = document.getElementById('scrollProgress');
-    const mainHeader = document.getElementById('mainHeader');
-    const backToTop = document.getElementById('backToTop');
-
-    function onScroll() {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = (scrollTop / docHeight) * 100;
-      
-      scrollProgress.style.width = progress + '%';
-      
-      if (scrollTop > 40) {
-        mainHeader.classList.add('scrolled');
-      } else {
-        mainHeader.classList.remove('scrolled');
-      }
-      
-      if (scrollTop > 600) {
-        backToTop.classList.add('visible');
-      } else {
-        backToTop.classList.remove('visible');
-      }
-    }
-    
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      haptic(15);
-    });
-
-    /* ============================================================
-       SCROLL REVEAL
-    ============================================================ */
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-    /* ============================================================
-       STAT COUNT-UP
-    ============================================================ */
-    function animateCount(el) {
-      const target = parseInt(el.getAttribute('data-count'), 10);
-      const duration = 2000;
-      const start = performance.now();
-      
-      function update(now) {
-        const elapsed = now - start;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.floor(eased * target);
-        
-        if (progress < 1) requestAnimationFrame(update);
-        else el.textContent = target;
-      }
-      requestAnimationFrame(update);
-    }
-
-    const statObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateCount(entry.target);
-          statObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-
-    document.querySelectorAll('[data-count]').forEach(el => statObserver.observe(el));
-
-    /* ============================================================
-       BACKGROUND CANVAS — CRICKET BALLS + BATS + PARTICLES
-    ============================================================ */
-    (function initBgCanvas() {
-      const canvas = document.getElementById('bg-canvas');
-      if (!canvas) return;
-      
-      const ctx = canvas.getContext('2d');
-      let width, height;
-      let particles = [];
-      let mouse = { x: -1000, y: -1000 };
-      let touchActive = false;
-      
-      window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-      });
-      
-      window.addEventListener('touchmove', (e) => {
-        if (e.touches[0]) {
-          mouse.x = e.touches[0].clientX;
-          mouse.y = e.touches[0].clientY;
-          touchActive = true;
-        }
-      }, { passive: true });
-      
-      window.addEventListener('touchend', () => {
-        setTimeout(() => { touchActive = false; mouse.x = -1000; mouse.y = -1000; }, 500);
-      });
-      
-      function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      }
-      window.addEventListener('resize', resize);
-      resize();
-      
-      // Fewer particles on mobile for performance
-      const PARTICLE_COUNT = isMobile ? 18 : 32;
-      const FLOATER_COUNT = isMobile ? 8 : 16;
-      const MAX_DIST = isMobile ? 120 : 170;
-      const COLORS = ['rgba(23, 105, 255, 0.45)', 'rgba(23, 105, 255, 0.25)', 'rgba(255, 184, 0, 0.3)', 'rgba(0, 229, 255, 0.3)'];
-      
-      for (let i = 0; i < PARTICLE_COUNT; i++) {
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
-          r: Math.random() * 2 + 1,
-          color: COLORS[Math.floor(Math.random() * COLORS.length)]
-        });
-      }
-
-      const floaters = [];
-      for (let i = 0; i < FLOATER_COUNT; i++) {
-        floaters.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * (isMobile ? 0.4 : 0.6),
-          vy: (Math.random() - 0.5) * (isMobile ? 0.4 : 0.6),
-          rotation: Math.random() * Math.PI * 2,
-          rotSpeed: (Math.random() - 0.5) * 0.02,
-          scale: Math.random() * 0.4 + 0.3,
-          type: Math.random() > 0.5 ? 'bat' : 'ball',
-          opacity: Math.random() * 0.3 + 0.1
-        });
-      }
-
-      function drawBall(x, y, r) {
-        const grad = ctx.createRadialGradient(x - r/3, y - r/3, r/10, x, y, r);
-        grad.addColorStop(0, 'rgba(255, 255, 255, 0.4)');
-        grad.addColorStop(0.2, 'rgba(220, 20, 60, 0.6)');
-        grad.addColorStop(1, 'rgba(100, 0, 0, 0.7)');
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.beginPath();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
-        ctx.lineWidth = r * 0.15;
-        ctx.arc(x, y, r * 0.7, Math.PI * 0.2, Math.PI * 0.8);
-        ctx.stroke();
-      }
-      
-      function drawBat(x, y, scale) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(scale, scale);
-        
-        ctx.fillStyle = 'rgba(60, 40, 20, 0.6)';
-        ctx.fillRect(-3, -40, 6, 25);
-        
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
-        for (let i = 0; i < 5; i++) ctx.fillRect(-3, -35 + (i * 5), 6, 2);
-        
-        ctx.beginPath();
-        ctx.moveTo(-15, -15);
-        ctx.lineTo(15, -15);
-        ctx.lineTo(18, 45);
-        ctx.quadraticCurveTo(0, 55, -18, 45);
-        ctx.closePath();
-        
-        const grad = ctx.createLinearGradient(-15, -15, 15, 45);
-        grad.addColorStop(0, 'rgba(230, 200, 160, 0.5)');
-        grad.addColorStop(1, 'rgba(180, 140, 100, 0.5)');
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(100, 60, 30, 0.4)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      function animate() {
-        ctx.clearRect(0, 0, width, height);
-        
-        // Connections
-        for (let i = 0; i < particles.length; i++) {
-          for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < MAX_DIST) {
-              const opacity = (1 - dist / MAX_DIST) * 0.15;
-              ctx.beginPath();
-              ctx.strokeStyle = `rgba(23, 105, 255, ${opacity})`;
-              ctx.lineWidth = 0.6;
-              ctx.moveTo(particles[i].x, particles[i].y);
-              ctx.lineTo(particles[j].x, particles[j].y);
-              ctx.stroke();
-            }
+        setTimeout(() => {
+          if (spotlightImg) {
+            spotlightImg.onerror = function () { this.onerror = null; this.src = p.fallback; };
+            spotlightImg.src = p.img;
+            spotlightImg.alt = p.name;
           }
-        }
-        
-        // Particles
-        particles.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > width) p.vx *= -1;
-          if (p.y < 0 || p.y > height) p.vy *= -1;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.fill();
-        });
-
-        // Floaters with mouse repulsion
-        floaters.forEach(f => {
-          if (mouse.x > -500) {
-            const dx = f.x - mouse.x;
-            const dy = f.y - mouse.y;
-            const distToMouse = Math.sqrt(dx * dx + dy * dy);
-            if (distToMouse < 180 && distToMouse > 1) {
-              const force = (180 - distToMouse) / 180;
-              f.x += (dx / distToMouse) * force * 2.5;
-              f.y += (dy / distToMouse) * force * 2.5;
-            }
-          }
-
-          f.x += f.vx;
-          f.y += f.vy;
-          f.rotation += f.rotSpeed;
-          
-          if (f.x < -60) f.x = width + 60;
-          if (f.x > width + 60) f.x = -60;
-          if (f.y < -60) f.y = height + 60;
-          if (f.y > height + 60) f.y = -60;
-
-          ctx.save();
-          ctx.translate(f.x, f.y);
-          ctx.rotate(f.rotation);
-          ctx.globalAlpha = f.opacity;
-          
-          if (f.type === 'bat') drawBat(0, 0, f.scale);
-          else drawBall(0, 0, 12 * f.scale);
-          
-          ctx.restore();
-        });
-        
-        requestAnimationFrame(animate);
+          if (spotlightName) spotlightName.textContent = p.name;
+          if (spotlightRole) spotlightRole.textContent = p.role;
+          if (spotlightStat1) spotlightStat1.textContent = p.s1;
+          if (spotlightStat2) spotlightStat2.textContent = p.s2;
+          if (spotlightStat3) spotlightStat3.textContent = p.s3;
+          [spotlightImg, spotlightName, spotlightRole, spotlightStat1, spotlightStat2, spotlightStat3].forEach(el => {
+            if (el) el.style.opacity = '1';
+          });
+        }, 350);
       }
-      
-      if (!isReducedMotion) animate();
-    })();
 
-    /* ============================================================
-       SMOOTH ANCHOR SCROLL
-    ============================================================ */
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        const target = document.querySelector(targetId);
-        if (target) {
+      let spotlightIdx = 0;
+      if (spotlightImg) {
+        [spotlightImg, spotlightName, spotlightRole, spotlightStat1, spotlightStat2, spotlightStat3].forEach(el => {
+          if (el) el.style.transition = 'opacity 0.35s ease';
+        });
+        setInterval(() => {
+          spotlightIdx = (spotlightIdx + 1) % SPOTLIGHTS.length;
+          updateSpotlight(spotlightIdx);
+        }, 7000);
+      }
+
+      /* ============================================================
+         COUNT UP
+      ============================================================ */
+      const countEls = document.querySelectorAll('[data-count]');
+      if (countEls.length) {
+        const countObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              const target = parseInt(el.dataset.count, 10) || 0;
+              const duration = 1800;
+              const start = performance.now();
+              function update(now) {
+                const p = Math.min((now - start) / duration, 1);
+                el.textContent = Math.floor(p * target).toLocaleString();
+                if (p < 1) requestAnimationFrame(update);
+              }
+              requestAnimationFrame(update);
+              countObserver.unobserve(el);
+            }
+          });
+        }, { threshold: 0.4 });
+        countEls.forEach(el => countObserver.observe(el));
+      }
+
+      /* ============================================================
+         REVEAL OBSERVER
+      ============================================================ */
+      const revealEls = document.querySelectorAll('.reveal, .section-title');
+      if (revealEls.length) {
+        const revealObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => revealObs.observe(el));
+      }
+
+      /* ============================================================
+         TABS
+      ============================================================ */
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tabId = btn.dataset.tab;
+          const target = document.getElementById(tabId);
+          if (!target || btn.classList.contains('active')) return;
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          target.classList.add('active');
+          void target.offsetWidth;
+          if (tabId === 'videos' && window.instgrm && window.instgrm.Embeds) {
+            try { window.instgrm.Embeds.process(); } catch (e) {}
+          }
+          haptic(10);
+        });
+      });
+
+      /* ============================================================
+         3D TILT + SPOTLIGHT
+      ============================================================ */
+      const tiltCards = document.querySelectorAll('.tilt');
+      if (isFinePointer && !isMobile && !isReducedMotion) {
+        tiltCards.forEach(card => {
+          card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const cx = rect.width / 2;
+            const cy = rect.height / 2;
+            const rx = ((y - cy) / cy) * -8;
+            const ry = ((x - cx) / cx) * 8;
+            card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px) scale(1.015)`;
+            card.style.setProperty('--mx', (x / rect.width * 100) + '%');
+            card.style.setProperty('--my', (y / rect.height * 100) + '%');
+          });
+          card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+        });
+      }
+
+      /* ============================================================
+         MAGNETIC BUTTONS
+      ============================================================ */
+      if (isFinePointer && !isMobile && !isReducedMotion) {
+        document.querySelectorAll('.magnetic').forEach(btn => {
+          btn.addEventListener('mousemove', e => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            btn.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`;
+          });
+          btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+        });
+      }
+
+      /* ============================================================
+         RIPPLE
+      ============================================================ */
+      document.querySelectorAll('.btn-gold, .btn-submit, .tab-btn, .fab').forEach(btn => {
+        btn.addEventListener('click', function (e) {
+          const ripple = document.createElement('span');
+          ripple.className = 'ripple' + (btn.classList.contains('btn-gold') ? ' gold' : '');
+          const rect = this.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          ripple.style.width = ripple.style.height = size + 'px';
+          ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+          ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+          this.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 700);
+        });
+      });
+
+      /* ============================================================
+         SMOOTH SCROLL + PAGE WIPE
+      ============================================================ */
+      const pageWipe = document.getElementById('page-wipe');
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const href = a.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (!target) return;
           e.preventDefault();
-          const headerOffset = 80;
-          const elementPosition = target.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-          window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-        }
+          if (pageWipe && !isReducedMotion) {
+            pageWipe.classList.remove('wipe');
+            void pageWipe.offsetWidth;
+            pageWipe.classList.add('wipe');
+          }
+          const top = target.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top: top, behavior: isReducedMotion ? 'auto' : 'smooth' });
+          haptic(8);
+        });
       });
-    });
+
+      if (backTop) {
+        backTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: isReducedMotion ? 'auto' : 'smooth' });
+          haptic(15);
+        });
+      }
+
+      /* ============================================================
+         CUSTOM CURSOR
+      ============================================================ */
+      if (isFinePointer && !isMobile && !isReducedMotion) {
+        const dot = document.querySelector('.cursor-dot');
+        const ring = document.querySelector('.cursor-ring');
+        const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+        const ringPos = { x: mouse.x, y: mouse.y };
+        let rafId = null;
+
+        window.addEventListener('mousemove', e => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+          if (dot) dot.style.transform = `translate(${mouse.x}px, ${mouse.y}px) translate(-50%, -50%)`;
+        }, { passive: true });
+
+        function tick() {
+          ringPos.x += (mouse.x - ringPos.x) * 0.18;
+          ringPos.y += (mouse.y - ringPos.y) * 0.18;
+          if (ring) ring.style.transform = `translate(${ringPos.x}px, ${ringPos.y}px) translate(-50%, -50%)`;
+          rafId = requestAnimationFrame(tick);
+        }
+        if (ring) tick();
+
+        document.querySelectorAll('a, button, .card, .coach-card, .player-card, .media-card').forEach(el => {
+          el.addEventListener('mouseenter', () => {
+            if (dot) dot.classList.add('hovering');
+            if (ring) ring.classList.add('hovering');
+          });
+          el.addEventListener('mouseleave', () => {
+            if (dot) dot.classList.remove('hovering');
+            if (ring) ring.classList.remove('hovering');
+          });
+        });
+
+        let trailTimeout = null;
+        window.addEventListener('mousemove', e => {
+          if (trailTimeout) return;
+          trailTimeout = setTimeout(() => { trailTimeout = null; }, 55);
+          const t = document.createElement('div');
+          t.className = 'cursor-trail';
+          t.style.left = e.clientX + 'px';
+          t.style.top = e.clientY + 'px';
+          document.body.appendChild(t);
+          setTimeout(() => t.remove(), 800);
+        }, { passive: true });
+      }
+
+      /* ============================================================
+         BG CANVAS PARTICLES
+      ============================================================ */
+      const canvas = document.getElementById('bg-canvas');
+      if (canvas && !isReducedMotion) {
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let w = 0, h = 0;
+        const mouse = { x: -1000, y: -1000 };
+
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+          const count = Math.min(60, Math.floor(w * h / 24000));
+          particles = [];
+          for (let i = 0; i < count; i++) {
+            particles.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              vx: (Math.random() - 0.5) * 0.4,
+              vy: (Math.random() - 0.5) * 0.4,
+              r: Math.random() * 1.8 + 0.6
+            });
+          }
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        window.addEventListener('mousemove', e => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        }, { passive: true });
+        window.addEventListener('touchmove', e => {
+          if (e.touches[0]) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }
+        }, { passive: true });
+
+        function animate() {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+            const dx = p.x - mouse.x, dy = p.y - mouse.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 140) {
+              const f = (140 - dist) / 140;
+              p.x += (dx / dist) * f * 1.6;
+              p.y += (dy / dist) * f * 1.6;
+            }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(23, 105, 255, 0.35)';
+            ctx.fill();
+          }
+          for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+              const a = particles[i], b = particles[j];
+              const dx = a.x - b.x, dy = a.y - b.y;
+              const d = Math.sqrt(dx * dx + dy * dy);
+              if (d < 120) {
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.strokeStyle = `rgba(23, 105, 255, ${0.12 * (1 - d / 120)})`;
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(animate);
+        }
+        animate();
+      }
+
+      /* ============================================================
+         FORM SUBMIT
+      ============================================================ */
+      const form = document.getElementById('admissionForm');
+      const formStatus = document.getElementById('formStatus');
+      const submitBtn = document.getElementById('submitBtn');
+
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!formStatus || !submitBtn) return;
+
+          const name = form.querySelector('#name');
+          const phone = form.querySelector('#phone');
+          const age = form.querySelector('#age');
+
+          const phoneVal = phone ? phone.value.trim() : '';
+          const nameVal = name ? name.value.trim() : '';
+          const ageVal = age ? parseInt(age.value, 10) : 0;
+
+          if (nameVal.length < 2) {
+            formStatus.textContent = 'Please enter a valid full name.';
+            formStatus.className = 'form-status error';
+            return;
+          }
+          if (!/^[0-9]{10}$/.test(phoneVal)) {
+            formStatus.textContent = 'Please enter a valid 10-digit mobile number.';
+            formStatus.className = 'form-status error';
+            return;
+          }
+          if (!ageVal || ageVal < 5 || ageVal > 60) {
+            formStatus.textContent = 'Please enter a valid age (5–60).';
+            formStatus.className = 'form-status error';
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Sending...</span>';
+
+          const formData = new FormData(form);
+
+          try {
+            const res = await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              body: formData
+            });
+            const data = await res.json();
+            if (data.success) {
+              formStatus.textContent = '✅ Thank you! Your application has been submitted. We will contact you within 24 hours.';
+              formStatus.className = 'form-status success';
+              form.reset();
+              haptic([20, 40, 20]);
+              if (typeof confetti === 'function') {
+                confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ['#1769FF', '#FFB800', '#00E5FF'] });
+              }
+            } else {
+              formStatus.textContent = 'Something went wrong. Please try again or call us directly.';
+              formStatus.className = 'form-status error';
+            }
+          } catch (err) {
+            formStatus.textContent = 'Network error. Please check your connection and try again.';
+            formStatus.className = 'form-status error';
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i><span>Submit Application</span>';
+          }
+        });
+      }
+
+      /* ============================================================
+         CONFETTI CDN (lazy)
+      ============================================================ */
+      if (!isReducedMotion) {
+        setTimeout(() => {
+          const s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js';
+          s.async = true;
+          document.body.appendChild(s);
+        }, 3000);
+      }
+    })();
   </script>
 </body>
 </html>
